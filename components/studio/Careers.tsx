@@ -1,27 +1,26 @@
-// A section of its own (styles: .catalysts in globals.css). It must not use data-component="careers" or the
-// .component--careers class: the theme mounts the job-popup component and its narrow column layout on those.
 export default function Careers() {
   return (
-    <>
-      <section className="catalysts" data-component="catalysts">
-        <div className="catalysts__inner">
-          <p className="catalysts__label">the community</p>
-          <h2 className="catalysts__title">Take the next pass.</h2>
-          <div className="catalysts__row">
-            <p className="catalysts__text">
-              Join Edith as a Catalyst. Bring an unfinished idea, pair up with someone or teach a trick you wish you’d learned sooner. As you contribute, you can become a Maintainer and help guide the community.
-            </p>
-            <div className="catalysts__actions">
-              <a href="https://edith-plum.vercel.app/" className="catalysts__cta" data-taxi-ignore="">
-                <span>Join the waitlist</span>
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-                  <path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
-                </svg>
+    <section className="catalysts" aria-labelledby="community-title">
+      <div className="catalysts__inner">
+        <div className="catalysts__intro">
+          <p className="catalysts__label">Edith Community</p>
+          <h2 id="community-title" className="--delta" data-increment=".75">Bring your<br />unfinished<br />ideas.</h2>
+          <p>Find someone to build with, talk through a bug or show a rough first draft. Everyone starts as a Catalyst. Over time, your contributions can earn you a place as a Maintainer.</p>
+          <a href="https://edith-plum.vercel.app/" data-taxi-ignore="">Explore the community ↗</a>
+        </div>
+        <div className="catalysts__entry --delta" data-increment="1.35">
+          <div className="catalysts__pass">
+            <div className="catalysts__head"><strong>edith.</strong><span>Community entry</span></div>
+            <h3>Catalyst</h3>
+            <p>Join the Discord first, then finish your profile with Discord and GitHub within 24 hours.</p>
+            <div className="catalysts__stub">
+              <a className="catalysts__cta" href="https://edith-plum.vercel.app/join" data-taxi-ignore="">
+                Become a Catalyst <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

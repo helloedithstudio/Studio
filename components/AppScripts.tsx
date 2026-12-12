@@ -22,7 +22,7 @@ export default function AppScripts() {
         entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
       }
     }, { threshold: 0.12 });
-    document.querySelectorAll('.relay-hands, .relay-track, .motion-frame, .home-stories section, .case-row, .work-grid article, .reading-notes, .contact-info .item, .legal__item')
+    document.querySelectorAll('.catalysts__pass, .relay-hands, .relay-track, .motion-frame, .home-stories section, .case-row, .work-grid article, .reading-notes, .contact-info .item, .legal__item')
       .forEach(element => observer.observe(element));
     // Let the mark finish assembling even if scrolling stops mid-gesture.
     const mark = document.querySelector('.home .signature-parts');
