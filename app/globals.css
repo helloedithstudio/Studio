@@ -500,10 +500,7 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
 .motion-frame svg { display:block; width:100%; height:auto; margin-bottom:12px; overflow:hidden; }
 .motion-frame span { display:inline-block; }
 .motion-frame:hover span { text-decoration:underline; text-underline-offset:4px; }
-.motion-frame .spoke { transform-origin:0 0; }
-.trolley { transform-origin:266px 230px; }
-.parcel { transform-origin:302px 134px; }
-.slip { transform-origin:242px 130px; }
+.checkout-study .parcel { transform:translate(323px,245px); }
 @media (max-width:600px) {
   .home .hero-home .second .works1 a { width:48vw; }
   .home .hero-home .second .works2 a { width:68vw; margin:0 6vw 0 auto; }
@@ -563,22 +560,18 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
     52% { transform:translate(-76.16px,-81.6px); }
     78% { transform:translate(12.24px,6.8px); }
   }
-  @keyframes dash { to { stroke-dashoffset:852; } }
-  @keyframes roll { to { transform:rotate(2880deg); } }
-  @keyframes drive {
-    0% { transform:translate(-380px,-42px) rotate(-15deg); }
-    42% { transform:translate(36px,3px) rotate(9deg); }
-    60% { transform:translate(-12px,-6px) rotate(-5deg); }
-    82% { transform:translate(5px,0) rotate(1deg); }
-    100% { transform:none; }
+  /* Coordinates follow the chute floor in the 512 × 320 viewBox. */
+  @keyframes deliver {
+    0% { transform:translate(-45px,30px) rotate(38deg); }
+    48% { transform:translate(143px,176px) rotate(36deg); }
+    62% { transform:translate(208px,218px) rotate(22deg); }
+    74% { transform:translate(254px,237px) rotate(11deg); }
+    86% { transform:translate(293px,244px) rotate(3deg); }
+    100% { transform:translate(323px,245px) rotate(0deg); }
   }
-  @keyframes tilt { 0% { transform:rotate(-22deg); } 42% { transform:rotate(18deg); } 62% { transform:rotate(-9deg); } 85% { transform:rotate(3deg); } }
-  @keyframes flutter { to { transform:rotate(-12deg); } }
-  .motion-frame[data-in-view] .trolley { animation:drive 2.15s cubic-bezier(.22,.7,.21,1) both; }
-  .motion-frame[data-in-view] .parcel { animation:tilt 2.3s ease-out both; }
-  .motion-frame[data-in-view] .slip { animation:flutter .22s ease-in-out 14 alternate; }
-  .motion-frame[data-in-view] .road { animation:dash 3.6s ease-out both; }
-  .motion-frame[data-in-view] .spoke { animation:roll 3.6s ease-out both; }
+  .motion-frame[data-in-view] .parcel { animation:deliver 1.45s cubic-bezier(.35,.05,.42,1) both; }
+  .checkout-study .parcel { transition:translate .65s cubic-bezier(.18,.78,.25,1); }
+  .motion-frame:is(:hover,:focus-visible) .parcel { translate:42px 0; }
   .motion-frame svg,.motion-frame span,.contents button,.contents button span,.issue-stack { transition:transform .5s cubic-bezier(.19,.8,.24,1); }
   .motion-frame:is(:hover,:focus-visible) svg { transform:rotate(-3deg) scale(1.04); }
   .motion-frame:is(:hover,:focus-visible) span,.contents button:is(:hover,:focus-visible) { transform:translateX(8px); }

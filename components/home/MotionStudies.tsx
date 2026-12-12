@@ -16,22 +16,29 @@ function SearchStudy() {
     <svg viewBox="0 0 320 320" aria-hidden="true" className="search-study" onPointerMove={track}>
       <defs>
         <clipPath id="lens-window"><circle cx="158" cy="151" r="84" /></clipPath>
-        <g id="type-poster" fontFamily="Archivo, sans-serif" fontSize="70" fontWeight="800" letterSpacing="-5">
-          {['signal', 'people', 'design', 'words', 'ideas'].map((word, index) => (
-            <text key={word} x="160" y={52 + index * 61} textAnchor="middle">{word}</text>
+        <image id="type-poster" href="/work/type.webp" width="320" height="320" />
+        <linearGradient id="rim" x2=".8" y2="1">
+          {['#12131a','#fcfcff','#555866','#12131a','#c8cde1','#fff','#16161a'].map((color,i) => (
+            <stop key={i} offset={i / 6} stopColor={color} />
           ))}
-        </g>
+        </linearGradient>
+        <radialGradient id="glass" cx=".42" cy=".42" r=".6">
+          <stop offset=".55" stopColor="white" stopOpacity="0" />
+          <stop offset=".88" stopColor="#364a94" stopOpacity=".18" />
+          <stop offset=".97" stopColor="white" stopOpacity=".65" />
+          <stop offset="1" stopColor="#131739" stopOpacity=".8" />
+        </radialGradient>
       </defs>
-      <rect width="320" height="320" fill="#243bec" />
-      <use href="#type-poster" fill="#94aaff" />
+      <use href="#type-poster" />
       <g className="lens">
-        <path d="M212 209L310 307" stroke="#141417" strokeWidth="30" strokeLinecap="round" />
-        <circle cx="158" cy="151" r="90" fill="#fffaca" stroke="#141417" strokeWidth="10" />
+        <circle cx="161" cy="157" r="90" fill="#0005" />
+        <circle cx="158" cy="151" r="87" fill="white" stroke="url(#rim)" strokeWidth="7" />
         <g clipPath="url(#lens-window)">
           <g className="magnified">
-            <use href="#type-poster" fill="#181716" transform="translate(160 151) scale(1.36) translate(-160 -151)" />
+            <use href="#type-poster" transform="translate(160 151) scale(1.36) translate(-160 -151)" />
           </g>
         </g>
+        <circle cx="158" cy="151" r="84" fill="url(#glass)" />
         <path d="M91 139Q96 106 125 94" stroke="white" strokeWidth="7" strokeLinecap="round" fill="none" />
       </g>
     </svg>
@@ -41,29 +48,10 @@ function SearchStudy() {
 function CheckoutStudy() {
   return (
     <svg viewBox="0 0 512 320" aria-hidden="true" className="checkout-study">
-      <rect width="512" height="320" fill="#ffbfc4" />
-      <path d="M-40 32 Q165 204 300 80 T600 25" fill="none" stroke="#ff4b09" strokeWidth="83" />
-      <path d="M-20 185 Q118 117 308 182 T550 82 V340 H-20Z" fill="#ffdc42" />
-      <path d="M-10 265Q127 205 277 258T530 191" stroke="#151515" strokeWidth="92" fill="none" />
-      <path className="road" d="M-10 265Q127 205 277 258T530 191" stroke="#fffbe6" strokeWidth="6" strokeDasharray="43 28" fill="none" />
-      <g className="trolley">
-        <g stroke="#151515" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
-          <path className="trails" d="M54 151H120 M97 171H136 M35 191H118" fill="none" />
-          <path className="slip" d="M232 139 L186 62 201 65 210 50 223 53 230 37 263 127Z" fill="#fffbe6" />
-          <g className="parcel">
-            <path d="M263 143L276 74 352 89 340 160Z" fill="#fffbe6" />
-            <path d="M294 77 C301 24 348 41 331 84" fill="none" />
-          </g>
-          <path d="M109 91H157L198 214H342 M219 214V231 M321 214V231" fill="none" />
-          <path d="M167 118H374L339 193H192Z" fill="#2645fa" />
-          <path d="M250 154Q266 178 287 154 M245 138V141 M297 138V141" stroke="#fffbe6" fill="none" />
-          {[219, 321].map(x => (
-            <g key={x} transform={'translate(' + x + ' 231)'}>
-              <circle r="17" fill="#fffbe6" />
-              <path className="spoke" d="M0 0V-8" />
-            </g>
-          ))}
-        </g>
+      <image href="/work/chute.webp" width="512" height="320" />
+      <g className="parcel">
+        <ellipse cy="-4" rx="60" ry="10" fill="#130d35" opacity=".6" style={{ filter: 'blur(4px)' }} />
+        <image href="/work/parcel.webp" x="-66" y="-119" width="132" height="132" />
       </g>
     </svg>
   );
