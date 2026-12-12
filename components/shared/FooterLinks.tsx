@@ -17,7 +17,6 @@ const groups: Group[] = [
       { label: 'Capabilities', href: '/capabilities' },
       { label: 'Start a project', href: '/start-a-project' },
       { label: 'Studio', href: '/studio' },
-      { label: 'Unfolded', href: '/unfolded' },
       { label: 'Let’s talk', href: '/contact/' },
     ],
   },

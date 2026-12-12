@@ -22,7 +22,6 @@ export const routes = [
   { path: '/capabilities', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/start-a-project', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/studio', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/unfolded', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/contact', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/legal-notice', priority: 0.2, changeFrequency: 'yearly' as const },
 ];

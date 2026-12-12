@@ -93,14 +93,49 @@ function Comparison() {
   );
 }
 
+const weights = [400, 500, 700, 800];
+
+function TypeStudy() {
+  const [sample, setSample] = useState('quiet, please.');
+  const [weight, setWeight] = useState(500);
+  const [spacing, setSpacing] = useState(0);
+
+  return (
+    <details className="type-study" onToggle={event => {
+      const study = event.currentTarget;
+      if (study.open) study.scrollIntoView({
+        block: 'nearest',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }}>
+      <summary>Play with type</summary>
+      <label className="type-entry">Try your own line
+        <input value={sample} maxLength={28} onChange={event => setSample(event.target.value)} />
+      </label>
+      <div className="type-sample" style={{ fontWeight: weight, letterSpacing: spacing / 100 + 'em' }}>
+        {sample || 'quiet, please.'}
+      </div>
+      <div className="type-controls">
+        <label>Weight · {weight}
+          <input type="range" min="0" max="3" value={weights.indexOf(weight)} aria-valuetext={String(weight)}
+            onChange={event => setWeight(weights[event.currentTarget.valueAsNumber])} />
+        </label>
+        <label>Spacing · {spacing / 100} em
+          <input type="range" min="-5" max="15" value={spacing}
+            onChange={event => setSpacing(event.currentTarget.valueAsNumber)} />
+        </label>
+        <button type="button" onClick={() => { setSample('quiet, please.'); setWeight(500); setSpacing(0); }}>Reset</button>
+      </div>
+    </details>
+  );
+}
+
 const issue = [
   {
     label: 'Design pick',
     title: 'Can a whisper shout?',
     credit: 'Edith Studio · Type study',
     body: 'Two words, four weights. Listen to the pause after the comma as the letters move apart.',
-    href: '/unfolded#study',
-    action: 'Play with type',
   },
   {
     label: 'Idea of the month',
@@ -128,7 +163,7 @@ function MonthlyEdition() {
   const [page, setPage] = useState(0);
   const entry = issue[page];
   return (
-    <section className="monthly" aria-labelledby="monthly-title">
+    <section id="study" className="monthly" aria-labelledby="monthly-title">
       <div className="issue-index">
         <small>December 2026 · Issue 01</small>
         <h2 id="monthly-title">Experiments<br />of the month.</h2>
@@ -154,6 +189,7 @@ function MonthlyEdition() {
           <small>{entry.credit}</small>
           <h3>{entry.title}</h3>
           <p>{entry.body}</p>
+          {page === 0 && <TypeStudy />}
           {entry.href && <a href={entry.href} data-taxi-ignore="">{entry.action} ↗</a>}
           <span className="folio" aria-hidden="true">0{page + 1} / 04</span>
         </article>
