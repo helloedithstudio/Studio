@@ -661,3 +661,50 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
   .mobile-talk { transition:opacity .22s; }
   body:has(.project-brief :is(input,textarea):focus) .mobile-talk { visibility:hidden; }
 }
+
+/* Studio relay. Keep the artwork and its moving parts on one coordinate system. */
+.relay-hands, .relay-track { position:relative; isolation:isolate; }
+.relay-hands span {
+  position:absolute; left:39%; top:45%; width:22%; aspect-ratio:1;
+  background:#ff490d; border-radius:50%; box-shadow:3px 4px 0 #131313;
+}
+.component--team .first .relay-track { aspect-ratio:2; }
+.relay-track svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.relay-marble { transform:translate(734px,340px); }
+.relay-replay { display:none; }
+.component--team .second .wysiwyg {
+  padding:1.6em 0 0 12.5vw; max-width:calc(12.5vw + 42ch);
+}
+@media (max-width:768px) {
+  .component--team .second .wysiwyg { padding:1.3em 0 0 min(8.333vw,33px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .relay-hands[data-in-view] span { animation:pass-marble 1.45s .3s both; }
+  @keyframes pass-marble {
+    0% { transform:translate(-15%,-46%); animation-timing-function:ease-in; }
+    45%,78%,100% { transform:translate(16%,86%); animation-timing-function:ease-out; }
+    61% { transform:translate(16%,62%); animation-timing-function:ease-in; }
+    88% { transform:translate(16%,81%); animation-timing-function:ease-in; }
+  }
+  @supports (offset-path:path('M0 0 L1 1')) {
+    .relay-marble {
+      transform:none;
+      offset-anchor:0px 0px;
+      offset-rotate:0deg;
+      offset-path:path('M67 65 C163 91 233 86 335 138 C470 207 555 341 730 341 C894 341 987 204 1170 204 C1380 204 1510 389 1674 389 Q1700 389 1710 387');
+    }
+    .relay-track[data-in-view] .relay-marble { animation:roll-through 3.6s both; }
+    @keyframes roll-through {
+      0% { offset-distance:0%; animation-timing-function:cubic-bezier(.45,.04,.73,.48); }
+      41% { offset-distance:41%; animation-timing-function:cubic-bezier(.27,.43,.63,.73); }
+      64% { offset-distance:67%; animation-timing-function:cubic-bezier(.36,.25,.7,1); }
+      100% { offset-distance:98%; }
+    }
+    .relay-track[data-in-view] .relay-replay {
+      display:block; position:absolute; right:2%; top:4%; border:1px solid;
+      font:500 clamp(13px,1.1vw,18px)/1 Archivo,sans-serif; border-radius:40px;
+      padding:.7em 1em; background:#fff9ec; color:#141414; transition:background .25s,color .25s;
+    }
+    .relay-track[data-in-view] .relay-replay:is(:hover,:focus-visible) { background:#151515; color:white; }
+  }
+}

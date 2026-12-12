@@ -6,14 +6,14 @@ export default function Careers() {
       <section className="catalysts" data-component="catalysts">
         <div className="catalysts__inner">
           <p className="catalysts__label">the community</p>
-          <h2 className="catalysts__title">Don’t wait to be asked.</h2>
+          <h2 className="catalysts__title">Take the next pass.</h2>
           <div className="catalysts__row">
             <p className="catalysts__text">
-              Everyone starts as a Catalyst. Share a prototype, help someone debug theirs or write up what you learned. Over time, those contributions can earn you a place as a Maintainer.
+              Join Edith as a Catalyst. Bring an unfinished idea, pair up with someone or teach a trick you wish you’d learned sooner. As you contribute, you can become a Maintainer and help guide the community.
             </p>
             <div className="catalysts__actions">
               <a href="https://edith-plum.vercel.app/" className="catalysts__cta" data-taxi-ignore="">
-                <span>Become a Catalyst</span>
+                <span>Join the waitlist</span>
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
                   <path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
                 </svg>

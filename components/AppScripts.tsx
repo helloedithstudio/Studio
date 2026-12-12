@@ -22,7 +22,7 @@ export default function AppScripts() {
         entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
       }
     }, { threshold: 0.12 });
-    document.querySelectorAll('.motion-frame, .home-stories section, .case-row, .work-grid article, .reading-notes, .contact-info .item, .legal__item')
+    document.querySelectorAll('.relay-hands, .relay-track, .motion-frame, .home-stories section, .case-row, .work-grid article, .reading-notes, .contact-info .item, .legal__item')
       .forEach(element => observer.observe(element));
     // Let the mark finish assembling even if scrolling stops mid-gesture.
     const mark = document.querySelector('.home .signature-parts');
@@ -30,7 +30,15 @@ export default function AppScripts() {
       mark.setAttribute('data-ready', '');
       observer.observe(mark);
     }
+    const replay = document.querySelector('.relay-replay');
+    const marble = document.querySelector('.relay-marble');
+    const restart = () => marble?.getAnimations().forEach(animation => {
+      animation.currentTime = 0;
+      animation.play();
+    });
+    replay?.addEventListener('click', restart);
     return () => {
+      replay?.removeEventListener('click', restart);
       observer.disconnect();
       mark?.removeAttribute('data-ready');
     };
@@ -68,7 +76,7 @@ export default function AppScripts() {
 
   useEffect(() => {
     const shapes = document.querySelector<HTMLElement>('.component--hero-studio .sticky');
-    const boundary = document.querySelector('.component--team .second');
+    const boundary = document.querySelector('.component--block-4 .second');
     if (!shapes || !boundary) return;
     const sync = () => {
       const distance = boundary.getBoundingClientRect().top - window.innerHeight;

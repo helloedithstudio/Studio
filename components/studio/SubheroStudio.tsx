@@ -6,7 +6,7 @@ export default function SubheroStudio() {
           <div className="text-group">
             <div className="wysiwyg --xxlarge" data-increment="0.8">
               <p>
-                What does working together look like on a Tuesday?
+                “I just paid. Did my order go through?”
               </p>
             </div>
           </div>

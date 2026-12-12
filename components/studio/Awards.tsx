@@ -11,18 +11,18 @@ export default function Awards() {
             </div>
             <div className="wysiwyg --xxlarge" data-increment="0.8">
               <p>
-                Nothing ships unchallenged.
+                Question the first draft.
                 <br />
-                Every claim comes with a source.
+                Give credit by name.
                 <br />
-                If the honest answer is no, we say no.
+                Teach what you learn.
               </p>
             </div>
           </div>
           <div className="second --parallax" data-parallax="-75">
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                Before we hand anything over, we try the awkward cases. What if the connection drops halfway through? Can you pick up where you left off?
+                A fix can help one shop. Write down how you found it, and the next person in Edith has a place to start. Private details stay with the client.
               </p>
             </div>
 
