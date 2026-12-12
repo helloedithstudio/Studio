@@ -1,9 +1,11 @@
+import ExploreProjects from '@/components/studio/ExploreProjects';
+
 export default function HeroHome() {
   return (
     <>
       <section className="component component--hero-home hero-home" data-component="hero-home">
         <div className="container --wide">
-          <h1 className="sr-only">Edith Studio: where AI agents and curious minds work in unison</h1>
+          <h1 className="sr-only">Edith Studio — Creative minds and AI designing websites, identities and interactive demos</h1>
           <div className="first">
             <div className="left">
               <div className="image --delta">
@@ -11,9 +13,9 @@ export default function HeroHome() {
               </div>
               <div className="wysiwyg --xsmall --delta" data-increment="0.8">
                 <p>
-                  flying over
+                  Creative minds
                   <br />
-                  virtual skies and
+                  working with AI.
                 </p>
               </div>
             </div>
@@ -26,85 +28,37 @@ export default function HeroHome() {
               </div>
               <div className="wysiwyg --xxsmall --delta" data-increment="1.2">
                 <p>
-                  poetics of
+                  An independent
                   <br />
-                  interference
+                  design studio.
                 </p>
               </div>
             </div>
             <div className="right">
               <div className="video --delta">
-                <video preload="metadata" autoplay-onscroll="" loop playsInline muted poster="/media/posters/hero-art.png">
-                  <source src="/media/hero-art.mp4" type="video/mp4" />
+                <video preload="metadata" autoplay-onscroll="" loop playsInline muted aria-hidden="true">
+                  <source src="/media/hero-art.mp4" media="(prefers-reduced-motion: no-preference)" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
             </div>
           </div>
-          <div className="second">
-            <div className="center">
-              <div className="works1 --parallax">
-                <a href="/work/echoes-living-installation" className="--delta --more" data-taxi-ignore="">
-                  <div className="link">
-                    Project
-                  </div>
-                  <div className="video">
-                    <video preload="metadata" autoplay-onscroll="" loop playsInline muted poster="/media/posters/project-echoes.png">
-                      <source src="/media/project-echoes.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                  <div className="content">
-                    <div className="wysiwyg --xxsmall">
-                      ECHOES Living Installation
-                    </div>
-                    <div className="labels">
-                      <div className="wysiwyg --xxsmall">
-                        Installation
-                      </div>
-                      <div className="wysiwyg --xxsmall">
-                        Interactive art
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div className="title --medium --delta" data-increment="1">
-                the intersection
-                <br />
-                between design, art,
-                <br />
-                and technology
-              </div>
-              <div className="works2 --parallax" data-parallax="-85">
-                <a href="/work/horitzo-the-shape-of-a-culinary-landscape" className="--delta --more" data-taxi-ignore="">
-                  <div className="link">
-                    Project
-                  </div>
-                  <div className="image">
-                    <img width="200" height="133" src="/assets/2026/06/harts_home.jpg" data-src="/assets/2026/06/harts_home.jpg" alt="" />
-                  </div>
-                  <div className="content">
-                    <div className="wysiwyg --xxsmall">
-                      Horitzó: a visual culinary journey
-                    </div>
-                    <div className="labels">
-                      <div className="wysiwyg --xxsmall">
-                        Projection mapping
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </div>
+          <ExploreProjects homepage>
+            <div className="title --medium --delta" data-increment="1">
+              We give software
+              <br />
+              a voice, a face,
+              <br />
+              a way to move.
             </div>
-          </div>
+          </ExploreProjects>
           <div className="third">
             <div className="left --parallax">
               <div className="wysiwyg --xxlarge --delta" data-increment="0.8">
                 <p>
-                  meets human
+                  Websites. Identities.
                   <br />
-                  interaction.
+                  Demos you can touch.
                 </p>
               </div>
               <div className="image --delta">

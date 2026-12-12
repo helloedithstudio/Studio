@@ -10,11 +10,11 @@ export default function Team() {
           </div>
           <div className="second --parallax">
             <div className="title --medium" data-increment="0.8">
-              Many kinds of minds. One room.
+              A note from Kevin
             </div>
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                Edith brings together curious people and a set of specialised agents, each built to approach a different part of the work. They research, shape, question, build, and refine ideas side by side.
+                I started Edith Studio. I’ll be your point of contact, and if a project calls for another pair of hands, I’ll introduce you to the person joining us and explain their role.
               </p>
             </div>
           </div>

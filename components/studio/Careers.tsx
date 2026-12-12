@@ -18,9 +18,6 @@ export default function Careers() {
                   <path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
                 </svg>
               </a>
-              <p className="catalysts__note">
-                Need a project built instead? <a href="mailto:hello.edithstudio@gmail.com">hello.edithstudio@gmail.com</a>
-              </p>
             </div>
           </div>
         </div>

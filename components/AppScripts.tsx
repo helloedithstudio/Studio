@@ -16,10 +16,125 @@ function load(src: string) {
 
 export default function AppScripts() {
   useEffect(() => {
+    const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+    function dismiss(event: Event) {
+      if (!menu?.open) return;
+      if (event instanceof KeyboardEvent) {
+        if (event.key !== 'Escape') return;
+        menu.querySelector('summary')?.focus();
+      } else if (menu.contains(event.target as Node)) return;
+      menu.open = false;
+    }
+    const controller = new AbortController();
+    for (const name of ['keydown', 'pointerdown', 'focusin']) {
+      document.addEventListener(name, dismiss, { signal: controller.signal });
+    }
+    const header = document.documentElement;
+    const markScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 56);
+    markScroll();
+    window.addEventListener('scroll', markScroll, { signal: controller.signal, passive: true });
+    return () => {
+      controller.abort();
+      header.removeAttribute('data-scrolled');
+    };
+  }, []);
+
+  useEffect(() => {
+    const shapes = document.querySelector<HTMLElement>('.component--hero-studio .sticky');
+    const work = document.querySelector('#work-heading');
+    if (!shapes || !work) return;
+    const sync = () => {
+      const distance = work.getBoundingClientRect().top - window.innerHeight;
+      shapes.style.opacity = String(Math.min(1, Math.max(0, distance / 180)));
+      shapes.style.visibility = distance <= 0 ? 'hidden' : '';
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    const panel = document.querySelector<HTMLDialogElement>('#studio-talk');
+    const copy = panel?.querySelector<HTMLButtonElement>('[data-copy-email]');
+    const pointer = panel?.querySelector<HTMLElement>('.talk-pointer');
+    const address = panel?.querySelector<HTMLElement>('[data-address]');
+    if (!panel || !copy || !pointer || !address) return;
+
+    // A modal sits in the browser's top layer, above the page cursor.
+    const hidePointer = () => panel.removeAttribute('data-pointing');
+    const movePointer = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return hidePointer();
+      pointer.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      panel.toggleAttribute('data-pointing', true);
+    };
+
+    function openContact(event: MouseEvent) {
+      if (!(event.target instanceof Element) || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.target.closest('[data-contact-page]')) return;
+      if (!event.target.closest('a[href="/contact"], a[href="/contact/"]')) return;
+      event.preventDefault();
+      panel?.showModal();
+    }
+    let timer: number | undefined;
+    let attempt = 0;
+    const reset = () => {
+      attempt++;
+      window.clearTimeout(timer);
+      delete copy.dataset.result;
+      copy.textContent = 'Copy email';
+    };
+    const copyEmail = async () => {
+      reset();
+      const current = attempt;
+      try {
+        await navigator.clipboard.writeText(address.textContent!);
+        if (current !== attempt || !panel.open) return;
+        copy.dataset.result = 'success';
+        copy.textContent = '✓ Email copied';
+        timer = window.setTimeout(reset, 2200);
+      } catch {
+        if (current !== attempt || !panel.open) return;
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copy.dataset.result = 'manual';
+        copy.textContent = 'Copy the highlighted address';
+      }
+    };
+    const close = () => { hidePointer(); reset(); };
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    panel.addEventListener('pointermove', movePointer, options);
+    panel.addEventListener('pointerleave', hidePointer, options);
+    panel.addEventListener('pointercancel', hidePointer, options);
+    panel.addEventListener('keydown', hidePointer, options);
+    window.addEventListener('blur', hidePointer, options);
+    document.addEventListener('click', openContact);
+    copy.addEventListener('click', copyEmail);
+    panel.addEventListener('close', close);
+    return () => {
+      document.removeEventListener('click', openContact);
+      copy.removeEventListener('click', copyEmail);
+      panel.removeEventListener('close', close);
+      events.abort();
+      close();
+    };
+  }, []);
+
+  useEffect(() => {
     // note: window.app is also the <div id="app"> element, so it can't be used as a "booted" flag
     const w = window as unknown as { __edithBooting?: boolean };
     if (w.__edithBooting) return;
     w.__edithBooting = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video[autoplay-onscroll]').forEach(video => video.removeAttribute('autoplay-onscroll'));
+    }
     history.scrollRestoration = 'manual';
     load('/js/vendor.min.js').then(() => load('/js/app.min.js')).catch(console.error);
   }, []);

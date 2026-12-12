@@ -22,12 +22,10 @@ export default function Awards() {
           <div className="second --parallax" data-parallax="-75">
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                These rules bind every mind in the room, human or not. Recognition is nice. Being right is better. So we check, we question, and we look for the idea that still holds when someone pushes on it.
+                Before we hand anything over, we try the awkward cases. What if the connection drops halfway through? Can you pick up where you left off?
               </p>
             </div>
-            <div className="image">
-              <img loading="eager" src="/assets/2026/01/edith_showcase_alt.jpg" alt="edith. showcase art" width="1920" height="804" />
-            </div>
+
           </div>
         </div>
       </section>

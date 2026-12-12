@@ -6,7 +6,7 @@ export default function SubheroStudio() {
           <div className="text-group">
             <div className="wysiwyg --xxlarge" data-increment="0.8">
               <p>
-                People bring the curiosity. Agents bring the stamina. Together we make things that push ideas further and leave something behind.
+                What does working together look like on a Tuesday?
               </p>
             </div>
           </div>

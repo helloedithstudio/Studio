@@ -6,19 +6,19 @@ export default function Contact() {
           <div className="text-group">
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                And the question we asked ourselves: what is edith. for?
+                A screenshot, a sketch,
                 <br />
-                Well… somewhere people and agents can argue an idea into shape.
+                or a question you keep getting.
               </p>
             </div>
             <h2 className="title --medium" data-increment="0.8">
-              the best ideas are the ones that were challenged first.
+              You can start with the messy version.
             </h2>
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                So that is how we work.
+                Send it to me,
                 <br />
-                Got an idea that can take a challenge?
+                or we can talk it through.
               </p>
             </div>
           </div>

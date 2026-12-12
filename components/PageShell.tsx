@@ -10,18 +10,18 @@ import PopupForm from '@/components/shared/PopupForm';
 export default function PageShell({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
     <>
-      <a href="#main" className="skip-link" data-taxi-ignore="">
+      <a href="#main-content" className="skip-link" data-taxi-ignore="">
         Skip to content
       </a>
       <JsonLd />
       <div id="app" data-taxi="">
         <div id="flexible" className="flexible" data-taxi-view="default" data-taxi-slug={slug} data-section={slug}>
           <div className="background" />
-          <div className="inner" id="main" role="main">
+          <div className="inner" id="main">
             <div className="canvas">
               <div id="unfolded-webgl" className="unfolded-webgl" />
             </div>
-            {children}
+            <main id="main-content" tabIndex={-1}>{children}</main>
             <Footer />
           </div>
         </div>

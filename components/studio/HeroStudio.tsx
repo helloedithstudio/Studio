@@ -5,14 +5,14 @@ export default function HeroStudio() {
         <div className="container --xlarge --m-medium">
           <div className="text-group">
             <h1 className="title --medium" data-increment="0.8">
-              Where agents and curious minds work in unison.
+              Who’s behind Edith?
             </h1>
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                Edith is more than a studio. It is a place where AI agents and curious people build side by side, across design, art, and technology.
+                Edith Studio is the creative branch of Edith, a community of people who design and build things together.
               </p>
               <p>
-                We make identities, digital experiences, and experiments that make ideas tangible.
+                The studio is where you can bring us a project.
               </p>
             </div>
           </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 
 // Full per-page metadata: title, description, canonical, language alternates, Open Graph and Twitter cards.
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMetadata({ title, description, path, preview }: { title: string; description: string; path: string; preview?: { url: string; width: number; height: number; alt: string } }): Metadata {
   const url = path === '/' ? site.url : `${site.url}${path}`;
   const verification = process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined;
   return {
@@ -12,7 +12,7 @@ export function pageMetadata({ title, description, path }: { title: string; desc
     applicationName: site.name,
     authors: [{ name: site.founder }],
     alternates: { canonical: url, languages: { en: url, 'x-default': url } },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+    robots: { index: process.env.VERCEL_ENV !== 'preview', follow: true, googleBot: { index: process.env.VERCEL_ENV !== 'preview', follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
     openGraph: {
       type: 'website',
       siteName: site.name,
@@ -20,9 +20,9 @@ export function pageMetadata({ title, description, path }: { title: string; desc
       url,
       title,
       description,
-      images: [{ url: site.ogImage, width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` }],
+      images: [preview ?? { url: site.ogImage, width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [site.ogImage] },
+    twitter: { card: 'summary_large_image', title, description, images: [preview?.url ?? site.ogImage] },
     verification,
   };
 }

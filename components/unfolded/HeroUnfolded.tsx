@@ -15,7 +15,7 @@ export default function HeroUnfolded() {
               <img width="449" height="60" src="/assets/2025/04/unfolded.svg" data-src="/assets/2025/04/unfolded.svg" alt="unfolded" />
             </div>
             <h1 className="title --large" data-increment="0.8">
-              the experiential space. where, creativity meets technology
+              A place to try things.
             </h1>
           </div>
         </div>
