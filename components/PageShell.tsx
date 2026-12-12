@@ -18,9 +18,6 @@ export default function PageShell({ slug, children }: { slug: string; children: 
         <div id="flexible" className="flexible" data-taxi-view="default" data-taxi-slug={slug} data-section={slug}>
           <div className="background" />
           <div className="inner" id="main">
-            <div className="canvas">
-              <div id="unfolded-webgl" className="unfolded-webgl" />
-            </div>
             <main id="main-content" tabIndex={-1}>{children}</main>
             <Footer />
           </div>
