@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { ProjectLink } from '@/components/studio/ExploreProjects';
 import PageShell from '@/components/PageShell';
 import { projects } from '@/lib/projects';
 import { pageMetadata } from '@/lib/seo';
@@ -23,8 +24,8 @@ export async function generateMetadata(props: Props) {
     preview: {
       url: project.image,
       alt: project.title + ' landing page',
-      width: project.slug === 'etch' ? 1919 : 1440,
-      height: project.slug === 'etch' ? 910 : 850,
+      width: project.width,
+      height: project.height,
     },
   });
 }
@@ -36,23 +37,31 @@ export default async function ProjectPage(props: Props) {
   return (
     <PageShell slug="work">
       <article className="edition project-reading">
-        <small>{project.type}</small>
-        <h1>{title}</h1>
-        <p>{project.description}</p>
-        <img style={{ viewTransitionName: 'cover-' + project.slug }} src={project.image} alt={title + ' landing page'} />
+        <a href="/work" data-taxi-ignore="">← All work</a>
+        <div className="project-head">
+          <div><small>{project.type}</small><h1>{title}</h1></div>
+          <div><p>{project.description}</p><ProjectLink project={project} /></div>
+        </div>
+        <a className="project-screen" href={project.url ?? project.image} target="_blank" rel="noopener noreferrer"
+          data-taxi-ignore="" aria-label={project.url ? 'Open ' + title + ' website' : 'Enlarge ' + title + ' preview'}>
+          <img style={{ viewTransitionName: 'cover-' + project.slug }} src={project.image}
+            width={project.width} height={project.height} alt={title + ' landing page'} />
+        </a>
         <div className="reading-notes">
           <div>
             <h2>{project.decision}</h2>
             <p>{project.rationale}</p>
-            {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer">Visit {title} ↗</a>}
           </div>
           <aside>
-            <a href={'https://github.com/' + maker.github} target="_blank" rel="noopener noreferrer">{maker.name} on GitHub ↗</a>
+            <strong>{maker.name}</strong>
             <p>{maker.bio}</p>
-            <a href={'mailto:' + maker.email + '?subject=' + encodeURIComponent('About ' + title)}>Ask about {title} ↗</a>
+            <a href="/contact" data-taxi-ignore="">Ask about {title} ↗</a>
           </aside>
         </div>
-        <a data-taxi-ignore="" href={'/work/' + next.slug}>Next project · {next.title} ↗</a>
+        <nav className="project-nav" aria-label="Project navigation">
+          <a data-taxi-ignore="" href="/work">← All work</a>
+          {projects.length > 1 && <a data-taxi-ignore="" href={'/work/' + next.slug}>Next · {next.title} →</a>}
+        </nav>
       </article>
     </PageShell>
   );

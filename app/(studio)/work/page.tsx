@@ -3,15 +3,15 @@ import { pageMetadata } from '@/lib/seo';
 import ExploreProjects from '@/components/studio/ExploreProjects';
 
 export const metadata = pageMetadata({
-  title: 'Project stories - Edith Studio',
-  description: 'See the design decisions behind Kaigen, Warifu and Etch.',
+  title: 'Selected work - Edith Studio',
+  description: 'Explore websites and interactive demos by Edith Studio. See the live work and the design choices behind it.',
   path: '/work',
 });
 
 export default function Page() {
   return (
     <PageShell slug="work">
-      <ExploreProjects standalone />
+      <ExploreProjects />
     </PageShell>
   );
 }
