@@ -16,6 +16,18 @@ function load(src: string) {
 
 export default function AppScripts() {
   useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.motion-frame, .home-stories section, .case-row, .work-grid article, .reading-notes, .contact-info .item, .legal__item')
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
     function dismiss(event: Event) {
       if (!menu?.open) return;
@@ -29,6 +41,12 @@ export default function AppScripts() {
     for (const name of ['keydown', 'pointerdown', 'focusin']) {
       document.addEventListener(name, dismiss, { signal: controller.signal });
     }
+    // Let the browser handle these fragments before the legacy page router sees them.
+    document.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.closest('.legal__heading a, .skip-link')) {
+        event.stopPropagation();
+      }
+    }, { capture: true, signal: controller.signal });
     const header = document.documentElement;
     const markScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 56);
     markScroll();

@@ -1,6 +1,6 @@
 export type Developer = { name: string; github: string; email: string; bio?: string; note?: string };
 
-const kevin: Developer = {
+export const kevin: Developer = {
   name: 'Kevin Andrew',
   github: 'Andrew-Kevin-007',
   email: 'hello.edithstudio@gmail.com',

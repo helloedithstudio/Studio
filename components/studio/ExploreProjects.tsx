@@ -17,10 +17,10 @@ function Credit({ maker }: { maker: Developer }) {
   );
 }
 
-type Props = { standalone?: boolean; homepage?: boolean; children?: React.ReactNode };
+type Props = { standalone?: boolean };
 
-export default function ExploreProjects({ standalone = false, homepage = false, children }: Props) {
-  const selection = projects.slice(0, homepage ? 2 : 4);
+export default function ExploreProjects({ standalone = false }: Props) {
+  const selection = projects.slice(0, 4);
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(projects[0]);
   const email = `mailto:${active.maker.email}?subject=${encodeURIComponent('For ' + active.maker.name + ' about ' + active.title)}`;
@@ -74,56 +74,20 @@ export default function ExploreProjects({ standalone = false, homepage = false, 
     </dialog>
   );
 
-  if (homepage) {
-    function card(slot: number) {
-      const project = selection.length === 1 ? selection[0] : selection[slot - 1];
-      if (!project) return null;
-      return (
-        <div className={`works${slot} --parallax`} data-parallax={slot === 2 ? '-85' : undefined}>
-          <a href={'/work/' + project.slug} className="--delta --more" data-taxi-ignore="" aria-haspopup="dialog"
-            onClick={event => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              show(project);
-            }}>
-            <div className="link">View project</div>
-            <div className="image">
-              <img src={project.image} data-src={project.image} alt="" />
-            </div>
-            <div className="content">
-              <div className="wysiwyg --xxsmall">{project.title} ↗</div>
-              <div className="labels"><div className="wysiwyg --xxsmall">{project.caption}</div></div>
-            </div>
-          </a>
-        </div>
-      );
-    }
-
-    return (
-      <>
-        <div className="second">
-          <div className="center">
-            {selection.length > 1 && card(1)}
-            {children}
-            {card(2)}
-          </div>
-        </div>
-        <div className="studio-work home-work-dialog">{detail}</div>
-      </>
-    );
-  }
-
   if (standalone) {
     return (
       <section className="studio-work work-page" aria-labelledby="stories-title">
         <h1 id="stories-title">Project stories</h1>
         {projects.map(project => (
           <article className="case-row" key={project.title}>
-            <img src={project.image} alt={project.title + ' landing page'} loading="lazy" />
+            <a className="case-preview" href={'/work/' + project.slug} data-taxi-ignore=""
+              style={{ viewTransitionName: 'cover-' + project.slug }}>
+              <img src={project.image} alt={project.title + ' landing page'} loading="lazy" />
+            </a>
             <div>
               <small>{project.title} · {project.type}</small>
               <h2>{project.decision}</h2>
-              <p>{project.rationale}</p>
+              <p>{project.caption}</p>
               <a href={'/work/' + project.slug} className="work-live" data-taxi-ignore="">Open {project.title} ↗</a>
             </div>
           </article>

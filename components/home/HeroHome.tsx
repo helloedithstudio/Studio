@@ -1,4 +1,4 @@
-import ExploreProjects from '@/components/studio/ExploreProjects';
+import MotionStudies from './MotionStudies';
 
 export default function HeroHome() {
   return (
@@ -43,7 +43,7 @@ export default function HeroHome() {
               </div>
             </div>
           </div>
-          <ExploreProjects homepage>
+          <MotionStudies>
             <div className="title --medium --delta" data-increment="1">
               We give software
               <br />
@@ -51,7 +51,7 @@ export default function HeroHome() {
               <br />
               a way to move.
             </div>
-          </ExploreProjects>
+          </MotionStudies>
           <div className="third">
             <div className="left --parallax">
               <div className="wysiwyg --xxlarge --delta" data-increment="0.8">
