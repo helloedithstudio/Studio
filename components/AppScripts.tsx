@@ -75,6 +75,36 @@ export default function AppScripts() {
   }, []);
 
   useEffect(() => {
+    const stage = document.querySelector<HTMLElement>('[data-section="studio"] main');
+    if (!stage) return;
+    const motion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    const center = () => {
+      cancelAnimationFrame(frame);
+      stage.style.removeProperty('--studio-x');
+      stage.style.removeProperty('--studio-y');
+    };
+    const follow = (event: PointerEvent) => {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        stage.style.setProperty('--studio-x', String(2 * event.clientX / innerWidth - 1));
+        stage.style.setProperty('--studio-y', String(2 * event.clientY / innerHeight - 1));
+      });
+    };
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    window.addEventListener('pointermove', follow, options);
+    document.documentElement.addEventListener('pointerleave', center, options);
+    window.addEventListener('blur', center, options);
+    motion.addEventListener('change', center, options);
+    return () => {
+      events.abort();
+      center();
+    };
+  }, []);
+
+  useEffect(() => {
     const shapes = document.querySelector<HTMLElement>('.component--hero-studio .sticky');
     const boundary = document.querySelector('.component--block-4 .second');
     if (!shapes || !boundary) return;

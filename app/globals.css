@@ -498,7 +498,7 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .home :is(.--parallax,.--delta,.char,.word),.studio :is(.--delta,.--parallax,.char,.word),.hero-studio .text-group h1 { opacity:1 !important; transform:none !important; transition:none !important; }
+  .home :is(.--parallax,.--delta,.char,.word),.studio :is(.--parallax,.char,.word),.hero-studio .text-group h1 { opacity:1 !important; transform:none !important; transition:none !important; }
   .home .hero-home .first :is(.center .image,.video),.home .third .right { visibility:hidden; }
   .home .hero-home .first .center .image:first-child { display:block; visibility:visible; background:currentColor; width:22px; height:22px; }
   .home .hero-home .first .center .image img { display:none; }
@@ -728,4 +728,25 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
     }
     .relay-track[data-in-view] .relay-replay:is(:hover,:focus-visible) { background:#151515; color:white; }
   }
+}
+
+/* Independent pointer layers leave the scroll transforms on their parents. */
+@media (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .studio-layer, .hero-studio .sticky path {
+    --travel-x:-1.25vw;
+    --travel-y:-1.6vh;
+    translate:calc(var(--studio-x,0) * var(--travel-x)) calc(var(--studio-y,0) * var(--travel-y));
+    rotate:calc(var(--studio-x,0) * var(--turn,0deg));
+    transition:translate .34s cubic-bezier(.2,.7,.25,1), rotate .42s cubic-bezier(.2,.7,.25,1);
+  }
+  .hero-studio .sticky path { transform-box:fill-box; transform-origin:center; }
+  .hero-studio .sticky path:first-child { --travel-x:-24%; --travel-y:-12%; }
+  .hero-studio .sticky path:nth-child(2) { --travel-x:-22%; --travel-y:-6%; --turn:-6deg; }
+  .hero-studio .sticky path:last-child { --travel-x:-20%; --travel-y:-16%; --turn:9deg; }
+  .hero-studio .sticky .image { bottom:8vh; max-width:110vh; }
+  .hero-studio h1, .block-4 .title, .catalysts h2 { --travel-x:-2.5vw; --travel-y:-2.5vh; }
+  .hero-studio .wysiwyg { --travel-x:1vw; --travel-y:1.5vh; }
+  .relay-hands { --travel-x:-3.5vw; --travel-y:-4vh; --turn:-2deg; }
+  .relay-track { --travel-x:-1.7vw; --travel-y:-2.5vh; }
+  .catalysts__entry { --travel-x:1.6vw; --travel-y:2.5vh; --turn:2deg; }
 }

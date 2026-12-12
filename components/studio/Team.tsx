@@ -4,7 +4,7 @@ export default function Team() {
       <section className="component component--team team" data-component="team">
         <div className="container --xlarge --m-xxlarge">
           <div className="first">
-            <div className="image relay-track --delta" data-increment=".55">
+            <div className="image relay-track studio-layer">
               <img src="/work/relay-track.webp" srcSet="/work/relay-track-small.webp 880w, /work/relay-track.webp 1774w"
                 sizes="(max-width: 768px) 100vw, 80vw" width="1774" height="887"
                 alt="A chrome track connects folded paper, clockwork and a looping blue tube." />
@@ -28,10 +28,10 @@ export default function Team() {
             </div>
           </div>
           <div className="second --parallax">
-            <div className="title --medium --delta" data-increment="0.8">
+            <div className="title --medium studio-layer">
               What if you tap twice?
             </div>
-            <div className="wysiwyg --xsmall --delta" data-increment="0.8">
+            <div className="wysiwyg --xsmall studio-layer">
               <p>
                 An AI agent repeats the double tap on a slow connection. A maintainer checks for one order, one charge and a receipt waiting when you reconnect.
               </p>
