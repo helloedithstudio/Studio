@@ -12,7 +12,7 @@ const sections: { title: string; body: React.ReactNode[] }[] = [
   {
     title: 'Who runs this site',
     body: [
-      'This site is run by Edith Studio, an independent creative studio founded by Kevin Andrew.',
+      'This site is run by Edith Studio, the creative arm of the Edith developer community.',
       <>You can reach us at <a href="mailto:hello.edithstudio@gmail.com">hello.edithstudio@gmail.com</a>.</>,
     ],
   },
@@ -88,7 +88,7 @@ export default function LegalNotice() {
               </div>
             ))}
           </div>
-          <p className="legal__date">Last updated 7 October 2026</p>
+          <p className="legal__date">Last updated 12 December 2026</p>
         </div>
       </section>
     </PageShell>

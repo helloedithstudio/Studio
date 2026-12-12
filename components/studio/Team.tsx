@@ -10,11 +10,11 @@ export default function Team() {
           </div>
           <div className="second --parallax">
             <div className="title --medium" data-increment="0.8">
-              Kevin Andrew, founder
+              Who signs off?
             </div>
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                Kevin designs and builds the interfaces you see in Selected Work. Open a project to see what went into it, or follow his credit to GitHub.
+                An agent can flag a broken link. It takes a person to ask where you expected it to go. A maintainer reviews the work with the people who built it before it reaches you.
               </p>
             </div>
           </div>

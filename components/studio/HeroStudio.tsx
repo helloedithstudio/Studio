@@ -9,10 +9,10 @@ export default function HeroStudio() {
             </h1>
             <div className="wysiwyg --xsmall" data-increment="0.8">
               <p>
-                Edith Studio is the creative branch of Edith, a community of people who design and build things together.
+                Edith Studio is the creative arm of Edith, a decentralised, autonomous developer community.
               </p>
               <p>
-                The studio is where you can bring us a project.
+                Maintainers and AI agents run the community together. Here in the studio, designers and developers turn your brief into working software.
               </p>
             </div>
           </div>

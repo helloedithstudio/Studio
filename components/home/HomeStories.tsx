@@ -170,8 +170,8 @@ export default function HomeStories() {
       <section className="byline" aria-labelledby="byline-title">
         <img src="/work/handoff.webp" alt="Two hands passing a folded paper cursor" width="1536" height="1024" loading="lazy" />
         <div>
-          <h2 id="byline-title">You’ll know who’s <span>building it.</span></h2>
-          <p>I’m Kevin. I’ll be the one reading your first email. If someone from the Edith community joins us, I’ll introduce you and explain what they’ll be working on.</p>
+          <h2 id="byline-title">You’ll know who’s building it.</h2>
+          <p>Before the first sketch, we’ll introduce you to the people on your project. You’ll know who’s drawing the screens, who’s writing the code and who to call when something changes.</p>
           <a className="meet-studio" href="/studio" data-taxi-ignore="">Meet the studio ↗</a>
         </div>
       </section>

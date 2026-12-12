@@ -24,7 +24,16 @@ export default function AppScripts() {
     }, { threshold: 0.12 });
     document.querySelectorAll('.motion-frame, .home-stories section, .case-row, .work-grid article, .reading-notes, .contact-info .item, .legal__item')
       .forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    // Let the mark finish assembling even if scrolling stops mid-gesture.
+    const mark = document.querySelector('.home .signature-parts');
+    if (mark) {
+      mark.setAttribute('data-ready', '');
+      observer.observe(mark);
+    }
+    return () => {
+      observer.disconnect();
+      mark?.removeAttribute('data-ready');
+    };
   }, []);
 
   useEffect(() => {
@@ -59,10 +68,10 @@ export default function AppScripts() {
 
   useEffect(() => {
     const shapes = document.querySelector<HTMLElement>('.component--hero-studio .sticky');
-    const work = document.querySelector('#work-heading');
-    if (!shapes || !work) return;
+    const boundary = document.querySelector('.component--team .second');
+    if (!shapes || !boundary) return;
     const sync = () => {
-      const distance = work.getBoundingClientRect().top - window.innerHeight;
+      const distance = boundary.getBoundingClientRect().top - window.innerHeight;
       shapes.style.opacity = String(Math.min(1, Math.max(0, distance / 180)));
       shapes.style.visibility = distance <= 0 ? 'hidden' : '';
     };

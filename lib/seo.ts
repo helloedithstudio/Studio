@@ -10,7 +10,7 @@ export function pageMetadata({ title, description, path, preview }: { title: str
     title,
     description,
     applicationName: site.name,
-    authors: [{ name: site.founder }],
+    authors: [{ name: site.name }],
     alternates: { canonical: url, languages: { en: url, 'x-default': url } },
     robots: { index: process.env.VERCEL_ENV !== 'preview', follow: true, googleBot: { index: process.env.VERCEL_ENV !== 'preview', follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
     openGraph: {

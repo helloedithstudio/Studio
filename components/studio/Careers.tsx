@@ -5,11 +5,11 @@ export default function Careers() {
     <>
       <section className="catalysts" data-component="catalysts">
         <div className="catalysts__inner">
-          <p className="catalysts__label">the club</p>
+          <p className="catalysts__label">the community</p>
           <h2 className="catalysts__title">Don’t wait to be asked.</h2>
           <div className="catalysts__row">
             <p className="catalysts__text">
-              Edith is a club of builders where people and agents work as one. Catalysts are the ones who start things.
+              Everyone starts as a Catalyst. Share a prototype, help someone debug theirs or write up what you learned. Over time, those contributions can earn you a place as a Maintainer.
             </p>
             <div className="catalysts__actions">
               <a href="https://edith-plum.vercel.app/" className="catalysts__cta" data-taxi-ignore="">

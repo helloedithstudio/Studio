@@ -10,11 +10,6 @@ export const site = {
   description:
     'Edith is a collaborative studio where designers and developers work with AI to give software a voice through websites, visual identities and interactive demos.',
   email: 'hello.edithstudio@gmail.com',
-  founder: 'Kevin Andrew',
-  // The founder's canonical Person node lives on his portfolio; referencing it by @id
-  // keeps one Kevin Andrew across both sites instead of a second, unconnected one.
-  founderUrl: 'https://www.kevinandrew.tech',
-  founderId: 'https://www.kevinandrew.tech/#person',
   instagram: 'https://www.instagram.com/edith_.studio/',
   ogImage: '/og/edith-og.jpg',
   locale: 'en',

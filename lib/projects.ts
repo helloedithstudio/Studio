@@ -4,7 +4,7 @@ export const kevin: Developer = {
   name: 'Kevin Andrew',
   github: 'Andrew-Kevin-007',
   email: 'hello.edithstudio@gmail.com',
-  bio: 'Founder of Edith Studio · Design & development',
+  bio: 'Designer and developer at Edith Studio',
   note: 'I like building both sides of a screen. It keeps me honest about what happens after you click.',
 };
 export const projects = [
