@@ -76,9 +76,9 @@ export default function LegalNotice() {
           <h1 className="legal__title">Legal Notice</h1>
           <div className="legal__list">
             {sections.map((s, i) => (
-              <div className="legal__item" key={s.title}>
+              <div className="legal__item" id={'section-' + (i + 1)} key={s.title}>
                 <h2 className="legal__heading">
-                  <span>{String(i + 1).padStart(2, '0')}</span> {s.title}
+                  <a href={'#section-' + (i + 1)} data-taxi-ignore="" aria-label={String(i + 1).padStart(2, '0') + ' · Link to ' + s.title}><span>{String(i + 1).padStart(2, '0')}</span></a> {s.title}
                 </h2>
                 <div className="legal__body">
                   {s.body.map((p, j) => (

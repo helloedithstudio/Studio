@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <PageShell slug="capabilities">
-      <section className="edition">
+      <section className="edition capability-list">
         <small>Capabilities</small>
         <h1>What’s getting in the way?</h1>
         <p>Pick the sentence that sounds closest. We can figure out the rest together.</p>
@@ -21,8 +21,11 @@ export default function Page() {
           ['We keep copying the same details between tools.', 'Automation', 'We map the handoffs, connect your tools and give you a way to review exceptions before they go further.'],
         ].map(([question, name, description]) => (
           <details key={name} name="capabilities">
-            <summary>{question}</summary>
-            <p><strong>{name}</strong><br />{description}</p>
+            <summary><small>{name}</small><span>{question}</span></summary>
+            <p>{description}
+              {name.startsWith('Web') && <a href="/work/kaigen" data-taxi-ignore="">Read the Kaigen story ↗</a>}
+              {name.startsWith('Interactive') && <a href="/work/warifu" data-taxi-ignore="">See Warifu’s payment flow ↗</a>}
+            </p>
           </details>
         ))}
         <a className="edition-link" href="/work" data-taxi-ignore="">Browse the work ↗</a>

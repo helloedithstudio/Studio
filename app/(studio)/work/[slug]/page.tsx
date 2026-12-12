@@ -39,7 +39,7 @@ export default async function ProjectPage(props: Props) {
         <small>{project.type}</small>
         <h1>{title}</h1>
         <p>{project.description}</p>
-        <img src={project.image} alt={title + ' landing page'} />
+        <img style={{ viewTransitionName: 'cover-' + project.slug }} src={project.image} alt={title + ' landing page'} />
         <div className="reading-notes">
           <div>
             <h2>{project.decision}</h2>

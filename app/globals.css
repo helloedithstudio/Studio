@@ -312,13 +312,13 @@ html:has(.work-detail[open]) { overflow: hidden; }
   :is(.contact-info a,.apf-link,.work-live,.edition-link,.work-invite a,.mobile-nav a):hover { color: #d63b00; }
   .edition, .work-page .work-intro, .legal__inner { animation: talk-enter .45s ease-out; }
   @supports (animation-timeline: view()) {
-    .work-grid article, .work-invite, .work-intro, .catalysts__inner, .legal__item {
+    .work-grid article, .work-invite, .work-intro, .catalysts__inner {
       animation: edition-reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
   }
-  @keyframes edition-reveal { from { opacity: .25; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes edition-reveal { from { translate: 0 14px; } to { translate: 0 0; } }
 }
 
 .work-avatar { position: relative; display: grid; flex: none; place-items: center; width: 44px; aspect-ratio: 1; background: #202020; color: white; border-radius: 50%; font-size: 13px; }
