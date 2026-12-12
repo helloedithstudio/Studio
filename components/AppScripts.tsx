@@ -45,6 +45,23 @@ export default function AppScripts() {
   }, []);
 
   useEffect(() => {
+    const services = document.querySelector('.service-index');
+    if (!services) return;
+
+    // Closing a taller sibling can move the selected heading above the mobile header.
+    const reveal = (event: Event) => {
+      const row = event.target;
+      if (!(row instanceof HTMLDetailsElement) || !row.open || !matchMedia('(max-width: 800px)').matches) return;
+      const bounds = (row.parentElement ?? row).getBoundingClientRect();
+      if (bounds.top < 76 || bounds.bottom > innerHeight - 72) {
+        row.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    };
+    services.addEventListener('toggle', reveal, true);
+    return () => services.removeEventListener('toggle', reveal, true);
+  }, []);
+
+  useEffect(() => {
     const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
     function dismiss(event: Event) {
       if (!menu?.open) return;

@@ -3,33 +3,61 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Capabilities - Edith Studio',
-  description: 'Identity, websites, interactive product demos and automation by Edith Studio.',
+  description: 'See what Edith Studio delivers for visual identities, websites, interactive product demos and workflow automation.',
   path: '/capabilities',
 });
+
+const services = [
+  {
+    id: 'identity',
+    title: 'Visual identity',
+    copy: 'We try your mark on a tiny browser tab and a six-foot poster. You get the logo files, type and colour choices, and a short guide to using them together.',
+  },
+  {
+    id: 'web',
+    title: 'Web design & development',
+    copy: 'What should someone understand before they scroll? We write that first screen with you, build the site for phones and desktops, then show you how to update it.',
+    example: { href: '/work/kaigen', label: 'See how Kaigen opens' },
+  },
+  {
+    id: 'motion',
+    title: 'Interactive demos & motion',
+    copy: 'Give us the part you always screen-share. We turn it into a working demo visitors can try, with motion that shows what changed after each click.',
+    example: { href: '/work/warifu', label: 'Follow an invoice through Warifu' },
+  },
+  {
+    id: 'automation',
+    title: 'Workflow automation',
+    copy: 'When an enquiry lands, who copies it into the tracker and tells the team? We connect those steps, flag incomplete entries for a person to review and leave you a guide to the workflow.',
+  },
+];
 
 export default function Page() {
   return (
     <PageShell slug="capabilities">
       <section className="edition capability-list">
         <small>Capabilities</small>
-        <h1>What’s getting in the way?</h1>
-        <p>Pick the sentence that sounds closest. We can figure out the rest together.</p>
-        {[
-          ['People remember the product but forget our name.', 'Identity & art direction', 'We bring the wordmark, type, colour and imagery together, then test them on the smallest thing you print and the largest screen you use.'],
-          ['We spend every call explaining what we do.', 'Web design & development', 'We sketch the first visit, write the page and build it for phones and desktops. You get the working site and a walkthrough of how to update it.'],
-          ['Our product makes sense once you try it.', 'Interactive demos & motion', 'We take one decision from your product and build a small, playable example. You get a working prototype and a motion study for the key interaction.'],
-          ['We keep copying the same details between tools.', 'Automation', 'We map the handoffs, connect your tools and give you a way to review exceptions before they go further.'],
-        ].map(([question, name, description]) => (
-          <details key={name} name="capabilities">
-            <summary><small>{name}</small><span>{question}</span></summary>
-            <p>{description}
-              {name.startsWith('Web') && <a href="/work/kaigen" data-taxi-ignore="">Read the Kaigen story ↗</a>}
-              {name.startsWith('Interactive') && <a href="/work/warifu" data-taxi-ignore="">See Warifu’s payment flow ↗</a>}
-            </p>
-          </details>
-        ))}
-        <a className="edition-link" href="/work" data-taxi-ignore="">Browse the work ↗</a>
-        <a className="edition-link" href="/start-a-project" data-taxi-ignore="">Start a project ↗</a>
+        <h1>What we make.</h1>
+        <div className="service-index">
+          {services.map(({ id, title, copy, example }, index) => (
+            <div className="service-row" key={id}>
+              <details name="capabilities" open={index === 0}>
+                <summary><small>0{index + 1}</small><span>{title}</span></summary>
+                <p>{copy}
+                  {example && <a href={example.href} data-taxi-ignore="">{example.label} ↗</a>}
+                </p>
+              </details>
+              <div className={'service-print print-' + id} aria-hidden="true">
+                <img src={'/studio/' + id + '.webp'} width="960" height="960" alt="" loading={index ? 'lazy' : 'eager'} />
+                {id === 'motion' && <>
+                  <img className="reel-left" src="/studio/motion.webp" width="960" height="960" alt="" loading="lazy" />
+                  <img className="reel-right" src="/studio/motion.webp" width="960" height="960" alt="" loading="lazy" />
+                </>}
+              </div>
+            </div>
+          ))}
+          <a className="edition-link" href="/start-a-project" data-taxi-ignore="">Start a project ↗</a>
+        </div>
       </section>
     </PageShell>
   );
