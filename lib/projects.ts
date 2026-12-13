@@ -14,6 +14,7 @@ export type Project = {
   title: string;
   type: string;
   caption: string;
+  question?: string;
   description: string;
   decision: string;
   rationale: string;
@@ -28,39 +29,42 @@ export const projects: Project[] = [
   {
     slug: 'kaigen',
     title: 'Kaigen',
-    decision: 'How much needs to fit above the fold?',
-    rationale: 'An ink figure takes the place of a technical diagram. The headline explains the risk, while a separate strip keeps the testnet warning visible before anyone connects a wallet.',
-    caption: 'A vault explained in ink.',
+    question: 'What keeps your savings safe?',
+    decision: 'Why put a warrior on a page about savings?',
+    rationale: 'The ink figure gives protection a face. Beside it, one sentence explains what happens if a key fails. The banner tells visitors they’re trying a simulation before they connect a wallet.',
+    caption: 'We used a single ink drawing to tell a story about protecting savings.',
     type: 'Independent project · Landing page',
     image: '/work/kaigen.jpg',
     width: 1440, height: 850,
     url: 'https://kaigen-inky.vercel.app/',
-    description: 'How do you draw a vault without showing a lock? Kaigen opens with a single figure in ink. The rest of the page walks through a NEAR testnet demo, one decision at a time.',
+    description: 'If someone could copy the key to your savings, what would happen next? Kaigen lets you explore how a digital vault could lock itself before real money is at stake.',
     maker: kevin,
   },
   {
     slug: 'warifu',
     title: 'Warifu',
-    decision: 'Where should the story start?',
-    rationale: 'Start at the moment a supplier’s payment details change. A step-by-step sequence lets you follow that one invoice and see where a recommendation becomes a decision.',
-    caption: 'Follow an invoice through a payment decision.',
+    question: 'Would you pay this invoice?',
+    decision: 'Why let the visitor make the call?',
+    rationale: 'A warning is easy to skim. We put the supplier’s payment details in front of the reader, let them follow the decision and show the receipt. Now there’s a reason to look twice.',
+    caption: 'A spot-the-difference exercise for teams who pay suppliers.',
     type: 'Independent project · Interactive demo',
     image: '/work/warifu.jpg',
     width: 1440, height: 850,
     url: 'https://warifu-five.vercel.app/',
-    description: 'One detail on an invoice has changed. Would you catch it? Warifu lets you follow a payment from the first recommendation to the final receipt.',
+    description: 'The invoice looks familiar. The bank details have changed. Warifu lets a team practise catching a misdirected payment without risking a supplier’s pay.',
     maker: kevin,
   },
   {
     slug: 'etch',
     title: 'Etch',
-    decision: 'What if the reader is ready to install?',
-    rationale: 'The install command sits beside the introduction, with a copy button. Someone evaluating the protocol can take the longer route through the documentation.',
-    caption: 'A signature for the code you write.',
+    question: 'Who gets credit when work travels?',
+    decision: 'Why lead with the author?',
+    rationale: 'We put the promise of credit in the largest type on the page. Readers can explore how it works, while people ready to try it can copy the install command without leaving the introduction.',
+    caption: 'We put the person behind the work at the centre of the page.',
     type: 'Independent project · Landing page',
     image: '/work/etch.png',
     width: 1919, height: 910,
-    description: 'Who wrote this piece of code, and when? Etch gives developers a way to sign their work and follow its history, one change at a time.',
+    description: 'When a piece of software changes hands, the original author can disappear from the story. Etch gives makers a way to sign their work so others can trace it back to them.',
     maker: kevin,
   },
 ];

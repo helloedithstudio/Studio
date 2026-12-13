@@ -1,3 +1,4 @@
+import ProjectPromo from './ProjectPromo';
 import { projects, type Project } from '@/lib/projects';
 
 export function ProjectLink({ project }: { project: Project }) {
@@ -15,18 +16,13 @@ export default function ExploreProjects() {
       <h2 id="stories-title">Selected work.</h2>
       {projects.map((project, index) => (
         <article className="case-row" key={project.slug}>
-          <a className="case-preview" href={'/work/' + project.slug} data-taxi-ignore=""
-            aria-label={'View ' + project.title + ' case study'}>
-            <div className="case-sheet">
-              <img src={project.image} alt="" width={project.width} height={project.height}
-                style={{ viewTransitionName: 'cover-' + project.slug }} loading={index ? 'lazy' : 'eager'} />
-              <span className="case-lens" aria-hidden="true" style={{ backgroundImage: 'url(' + project.image + ')' }} />
-            </div>
-          </a>
+          <ProjectPromo project={project} eager={index === 0} />
           <div className="case-copy">
-            <small>{String(index + 1).padStart(2, '0')} &nbsp; / &nbsp; {project.type}</small>
-            <h2>{project.title}</h2>
-            <p>{project.caption}</p>
+            <div>
+              <small>{String(index + 1).padStart(2, '0')} &nbsp; / &nbsp; {project.type}</small>
+              <h3>{project.title}</h3>
+              <p>{project.caption}</p>
+            </div>
             <div className="case-actions">
               <a href={'/work/' + project.slug} aria-label={'Case study for ' + project.title} data-taxi-ignore="">Case study <span aria-hidden="true">→</span></a>
               <ProjectLink project={project} />

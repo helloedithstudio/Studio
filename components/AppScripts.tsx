@@ -45,22 +45,6 @@ export default function AppScripts() {
   }, []);
 
   useEffect(() => {
-    const covers = document.querySelectorAll<HTMLElement>('.case-sheet');
-    if (!covers.length) return;
-    const events = new AbortController();
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    covers.forEach(cover => {
-      cover.addEventListener('pointermove', event => {
-        if (event.pointerType !== 'mouse' || !motion.matches) return;
-        const rect = cover.getBoundingClientRect();
-        cover.style.setProperty('--focus-x', (event.clientX - rect.left) / rect.width * 100 + '%');
-        cover.style.setProperty('--focus-y', (event.clientY - rect.top) / rect.height * 100 + '%');
-      }, { signal: events.signal });
-    });
-    return () => events.abort();
-  }, []);
-
-  useEffect(() => {
     const services = document.querySelector('.service-index');
     if (!services) return;
 
