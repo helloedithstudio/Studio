@@ -14,7 +14,6 @@ export type Project = {
   title: string;
   type: string;
   caption: string;
-  question?: string;
   description: string;
   decision: string;
   rationale: string;
@@ -29,7 +28,6 @@ export const projects: Project[] = [
   {
     slug: 'kaigen',
     title: 'Kaigen',
-    question: 'What keeps your savings safe?',
     decision: 'Why put a warrior on a page about savings?',
     rationale: 'The ink figure gives protection a face. Beside it, one sentence explains what happens if a key fails. The banner tells visitors they’re trying a simulation before they connect a wallet.',
     caption: 'We used a single ink drawing to tell a story about protecting savings.',
@@ -43,7 +41,6 @@ export const projects: Project[] = [
   {
     slug: 'warifu',
     title: 'Warifu',
-    question: 'Would you pay this invoice?',
     decision: 'Why let the visitor make the call?',
     rationale: 'A warning is easy to skim. We put the supplier’s payment details in front of the reader, let them follow the decision and show the receipt. Now there’s a reason to look twice.',
     caption: 'A spot-the-difference exercise for teams who pay suppliers.',
@@ -57,7 +54,6 @@ export const projects: Project[] = [
   {
     slug: 'etch',
     title: 'Etch',
-    question: 'Who gets credit when work travels?',
     decision: 'Why lead with the author?',
     rationale: 'We put the promise of credit in the largest type on the page. Readers can explore how it works, while people ready to try it can copy the install command without leaving the introduction.',
     caption: 'We put the person behind the work at the centre of the page.',

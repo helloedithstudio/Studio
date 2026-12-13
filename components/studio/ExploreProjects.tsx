@@ -1,4 +1,3 @@
-import ProjectPromo from './ProjectPromo';
 import { projects, type Project } from '@/lib/projects';
 
 export function ProjectLink({ project }: { project: Project }) {
@@ -14,22 +13,23 @@ export default function ExploreProjects() {
   return (
     <section className="edition work-page" aria-labelledby="stories-title">
       <h2 id="stories-title">Selected work.</h2>
-      {projects.map((project, index) => (
-        <article className="case-row" key={project.slug}>
-          <ProjectPromo project={project} eager={index === 0} />
-          <div className="case-copy">
-            <div>
-              <small>{String(index + 1).padStart(2, '0')} &nbsp; / &nbsp; {project.type}</small>
-              <h3>{project.title}</h3>
-              <p>{project.caption}</p>
-            </div>
-            <div className="case-actions">
-              <a href={'/work/' + project.slug} aria-label={'Case study for ' + project.title} data-taxi-ignore="">Case study <span aria-hidden="true">→</span></a>
-              <ProjectLink project={project} />
-            </div>
-          </div>
-        </article>
-      ))}
+      <div className="work-grid">
+        {projects.map(project => (
+          <article className="work-card" key={project.slug}>
+            <a href={'/work/' + project.slug} data-taxi-ignore="" aria-label={'View ' + project.title + ' case study'}>
+              <div className="work-cover" data-cover={project.slug} aria-hidden="true">
+                <img src={project.image} alt="" width={project.width} height={project.height}
+                  style={{ viewTransitionName: 'cover-' + project.slug }} />
+                {project.slug === 'kaigen' && <span>Kai<br />gen.</span>}
+                {project.slug === 'warifu' && <span>Warifu</span>}
+                {project.slug === 'etch' && <span>etch<span>.</span></span>}
+              </div>
+              <h3>{project.title} <span aria-hidden="true">→</span></h3>
+            </a>
+            <ProjectLink project={project} />
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
