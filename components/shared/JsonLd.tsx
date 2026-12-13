@@ -6,7 +6,7 @@ export default function JsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['Organization', 'ProfessionalService'],
+        '@type': 'Organization',
         '@id': `${site.url}/#organization`,
         name: site.name,
         alternateName: 'edith.',
@@ -15,9 +15,8 @@ export default function JsonLd() {
         description: site.description,
         email: site.email,
         image: `${site.url}${site.ogImage}`,
-        founder: { '@type': 'Person', '@id': site.founderId, name: site.founder, url: site.founderUrl },
         areaServed: 'Worldwide',
-        availableLanguage: 'English',
+        contactPoint: { '@type': 'ContactPoint', contactType: 'Project enquiries', email: site.email, availableLanguage: 'English' },
         sameAs: [site.instagram],
       },
       {
@@ -31,5 +30,5 @@ export default function JsonLd() {
       },
     ],
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\u003c') }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }

@@ -11,21 +11,18 @@ export default function Header({ active }: { active?: string }) {
           <div className="header__menu">
             <nav>
               <ul id="menu-main-menu" className="menu__header">
+                <li className="menu-item"><a href="/work" data-taxi-ignore="">work</a></li>
+                <li className="menu-item"><a href="/capabilities" data-taxi-ignore="">capabilities</a></li>
                 <li id="menu-item-257" className={`menu-item menu-item-type-post_type menu-item-object-page menu-item-257 menu-item-studio${active === "studio" ? " active is-active" : ""}`}>
                   <a href="/studio" data-taxi-ignore="">
                     studio
-                  </a>
-                </li>
-                <li id="menu-item-255" className={`menu-item menu-item-type-post_type menu-item-object-page menu-item-255 menu-item-unfolded${active === "unfolded" ? " active is-active" : ""}`}>
-                  <a href="/unfolded" data-taxi-ignore="">
-                    unfolded
                   </a>
                 </li>
               </ul>
             </nav>
           </div>
         </div>
-        <div id="color-mode" className="color-mode" data-desktop="">
+        <button aria-label="Switch colour theme" type="button" id="color-mode" className="color-mode" data-desktop="">
           <svg width="33.94" height="33.978" viewBox="0 0 33.94 33.978" xmlns="http://www.w3.org/2000/svg">
             <g id="Grupo_2241" data-name="Grupo 2241" transform="translate(-1810 -10)">
               <circle id="Elipse_23" data-name="Elipse 23" cx="15" cy="15" r="15" transform="translate(1810 10)" fill="#fff" />
@@ -36,13 +33,23 @@ export default function Header({ active }: { active?: string }) {
               </g>
             </g>
           </svg>
-        </div>
+        </button>
       </header>
-      <div className="cta" data-desktop="">
+      <div role="region" aria-label="Contact" className="cta" data-desktop="">
         <a href="/contact" className="link" data-taxi-ignore="">
           let’s talk
         </a>
       </div>
+      <nav aria-label="Home"><a href="/" className="phone-brand" aria-label="Edith Studio home">edith.</a></nav>
+      <details className="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          {['Home', 'Work', 'Capabilities', 'Studio', 'Start a project'].map(label => (
+            <a key={label} href={label === 'Home' ? '/' : '/' + label.toLowerCase().replaceAll(' ', '-')} data-taxi-ignore="">{label}</a>
+          ))}
+        </nav>
+      </details>
+      <nav aria-label="Contact"><a className="mobile-talk" data-mobile="" href="/contact" data-taxi-ignore="">Let’s talk</a></nav>
       <div className="circle" />
     </>
   );

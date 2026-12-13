@@ -1,30 +1,23 @@
-// A section of its own (styles: .catalysts in globals.css). It must not use data-component="careers" or the
-// .component--careers class: the theme mounts the job-popup component and its narrow column layout on those.
 export default function Careers() {
   return (
-    <>
-      <section className="catalysts" data-component="catalysts">
-        <div className="catalysts__inner">
-          <p className="catalysts__label">the club</p>
-          <h2 className="catalysts__title">Don’t wait to be asked.</h2>
-          <div className="catalysts__row">
-            <p className="catalysts__text">
-              Edith is a club of builders where people and agents work as one. Catalysts are the ones who start things.
-            </p>
-            <div className="catalysts__actions">
-              <a href="https://edith-plum.vercel.app/" className="catalysts__cta" data-taxi-ignore="">
-                <span>Become a Catalyst</span>
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-                  <path d="M5 17L17 5M17 5H7M17 5V15" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
-                </svg>
-              </a>
-              <p className="catalysts__note">
-                Need a project built instead? <a href="mailto:hello.edithstudio@gmail.com">hello.edithstudio@gmail.com</a>
-              </p>
-            </div>
-          </div>
+    <section className="catalysts" aria-labelledby="community-title">
+      <div className="catalysts__inner">
+        <div className="catalysts__intro">
+          <p>Edith Community</p>
+          <h2 id="community-title">A legion of builders.</h2>
+          <p>Bring a half-built idea. Find someone to try it with. Everyone at Edith starts as a Catalyst.</p>
+          <a href="https://edith-plum.vercel.app/" data-taxi-ignore="">Explore Edith ↗</a>
         </div>
-      </section>
-    </>
+        <div className="catalysts__entry studio-layer">
+          <a className="catalysts__pass" href="https://edith-plum.vercel.app/join" data-taxi-ignore="">
+            <span className="catalysts__seal" aria-hidden="true">
+              <img src="/assets/2025/04/logo_white.svg" alt="" width="773" height="238" loading="lazy" />
+            </span>
+            <span className="catalysts__edge" aria-hidden="true">Edith Community</span>
+            <span className="catalysts__cta">Become a <strong>Catalyst ↗</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }

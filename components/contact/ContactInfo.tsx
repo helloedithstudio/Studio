@@ -1,7 +1,3 @@
-// Hand-edited after conversion: the scraped page listed named people, emails and phone numbers that belong to the
-// source studio and its partner offices, so none of that is carried over. Only contact points already used
-// elsewhere on this site (footer links) appear here.
-// TODO: add a real email address / phone number for the "General inquires" group once decided.
 export default function ContactInfo() {
   return (
     <>
@@ -9,7 +5,7 @@ export default function ContactInfo() {
         <div className="container --xxlarge --m-large">
           <div className="text-group">
             <h1 className="title --medium" data-increment="0.8">
-              lets’ talk about
+              Talk to Kevin
             </h1>
           </div>
           <div className="info-group">
@@ -22,24 +18,24 @@ export default function ContactInfo() {
                   <div className="area">
                     <div className="title --xsmall --na" data-desktop="" data-increment="0.8">
                       <strong>
-                        Instagram
+                        Email
                       </strong>
                     </div>
                     <div className="title --xsmall --na" data-increment="0.8">
-                      <a href="https://www.instagram.com/edith_.studio/" target="_blank" rel="noopener noreferrer">
-                        @edith_.studio
+                      <a href="mailto:hello.edithstudio@gmail.com">
+                        hello.edithstudio@gmail.com
                       </a>
                     </div>
                   </div>
                   <div className="area">
                     <div className="title --xsmall --na" data-desktop="" data-increment="0.8">
                       <strong>
-                        LinkedIn
+                        Calendly
                       </strong>
                     </div>
                     <div className="title --xsmall --na" data-increment="0.8">
-                      <a href="https://www.linkedin.com/in/kevinandrewa" target="_blank" rel="noopener noreferrer">
-                        Kevin Andrew A
+                      <a href="https://calendly.com/hello-edithstudio/30min" target="_blank" rel="noopener noreferrer">
+                        Book 30 minutes
                       </a>
                     </div>
                   </div>

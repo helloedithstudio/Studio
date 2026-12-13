@@ -4,9 +4,9 @@ export default function SubheroStudio() {
       <section className="component component--subhero-studio subhero-studio" data-component="subhero-studio">
         <div className="container --large">
           <div className="text-group">
-            <div className="wysiwyg --xxlarge" data-increment="0.8">
+            <div className="wysiwyg --xxlarge studio-layer">
               <p>
-                People bring the curiosity. Agents bring the stamina. Together we make things that push ideas further and leave something behind.
+                “I just paid. Did my order go through?”
               </p>
             </div>
           </div>

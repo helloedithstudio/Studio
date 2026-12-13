@@ -13,9 +13,12 @@ const groups: Group[] = [
     title: 'Explore',
     links: [
       { label: 'Home', href: '/' },
+      { label: 'Work', href: '/work' },
+      { label: 'Capabilities', href: '/capabilities' },
+      { label: 'Pricing', href: '/capabilities#pricing' },
+      { label: 'Start a project', href: '/start-a-project' },
       { label: 'Studio', href: '/studio' },
-      { label: 'Unfolded', href: '/unfolded' },
-      { label: 'Let’s talk', href: '/contact/' },
+      { label: 'Let’s talk', href: '/contact' },
     ],
   },
   {
@@ -28,7 +31,7 @@ const groups: Group[] = [
       { label: 'GitHub', href: 'https://github.com/Andrew-Kevin-007', external: true },
     ],
   },
-  { id: 'legal', title: 'Legal', links: [{ label: 'Legal Notice', href: '/legal-notice/' }] },
+  { id: 'legal', title: 'Legal', links: [{ label: 'Legal Notice', href: '/legal-notice' }] },
 ];
 
 function Links({ links }: { links: LinkItem[] }) {

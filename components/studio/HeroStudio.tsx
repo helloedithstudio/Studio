@@ -4,15 +4,15 @@ export default function HeroStudio() {
       <section className="component component--hero-studio hero-studio" data-component="hero-studio">
         <div className="container --xlarge --m-medium">
           <div className="text-group">
-            <h1 className="title --medium" data-increment="0.8">
-              Where agents and curious minds work in unison.
+            <h1 className="title --medium studio-layer">
+              An idea changes hands.
             </h1>
-            <div className="wysiwyg --xsmall" data-increment="0.8">
+            <div className="wysiwyg --xsmall studio-layer">
               <p>
-                Edith is more than a studio. It is a place where AI agents and curious people build side by side, across design, art, and technology.
+                Edith Studio is the creative arm of Edith, a decentralised, autonomous community of developers run by maintainers and AI agents.
               </p>
               <p>
-                We make identities, digital experiences, and experiments that make ideas tangible.
+                A brief can be as small as one sentence from your customer. We sketch a reply, build it in code and put it back in your hands.
               </p>
             </div>
           </div>

@@ -4,30 +4,28 @@ export default function Awards() {
       <section className="component component--awards awards" data-component="awards">
         <div className="container --large --m-xxlarge">
           <div className="first --parallax">
-            <div className="wysiwyg --xsmall" data-increment="0.8">
+            <div className="wysiwyg --xsmall studio-layer">
               <p>
                 house rules
               </p>
             </div>
-            <div className="wysiwyg --xxlarge" data-increment="0.8">
+            <div className="wysiwyg --xxlarge studio-layer">
               <p>
-                Nothing ships unchallenged.
+                Question the first draft.
                 <br />
-                Every claim comes with a source.
+                Give credit by name.
                 <br />
-                If the honest answer is no, we say no.
+                Teach what you learn.
               </p>
             </div>
           </div>
           <div className="second --parallax" data-parallax="-75">
-            <div className="wysiwyg --xsmall" data-increment="0.8">
+            <div className="wysiwyg --xsmall studio-layer">
               <p>
-                These rules bind every mind in the room, human or not. Recognition is nice. Being right is better. So we check, we question, and we look for the idea that still holds when someone pushes on it.
+                A fix can help one shop. Write down how you found it, and the next person in Edith has a place to start. Private details stay with the client.
               </p>
             </div>
-            <div className="image">
-              <img loading="eager" src="/assets/2026/01/edith_showcase_alt.jpg" alt="edith. showcase art" width="1920" height="804" />
-            </div>
+
           </div>
         </div>
       </section>
