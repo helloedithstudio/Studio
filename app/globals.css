@@ -688,6 +688,9 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
 }
 @media (max-width:1000px) { .work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:650px) { .work-grid { grid-template-columns:1fr; } }
+.work-page .work-invite { max-width:none; margin:clamp(30px,4vw,64px) 0 0; padding-top:24px; border-top:1px solid #8886; text-wrap:balance; }
+.work-invite a { color:inherit; text-decoration:underline; text-underline-offset:.2em; }
+.work-invite a:hover { text-decoration-color:#ff490d; }
 .work-card { position:relative; }
 .work-card a { display:block; color:inherit; }
 .work-card a:focus-visible { outline:2px solid; outline-offset:4px; }
@@ -716,9 +719,8 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
 [data-cover="etch"] > span { top:5%; left:9%; color:white; text-shadow:0 1cqw 4cqw #153b8b64; }
 [data-cover="etch"] > span span { color:#54ffb4; }
 @media (prefers-reduced-motion:no-preference) {
-  .work-cover img,.work-card h3 span { transition:scale .55s cubic-bezier(.2,.8,.2,1),translate .35s; }
+  .work-cover img { transition:scale .55s cubic-bezier(.2,.8,.2,1); }
   .work-card a:is(:hover,:focus-visible) img { scale:1.045; }
-  .work-card a:is(:hover,:focus-visible) h3 span { translate:5px; }
 }
 @media (min-width:601px) { html { scroll-padding-top:62px; } }
 .type-sample { color:inherit; }

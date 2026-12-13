@@ -28,12 +28,15 @@ export default function ExploreProjects() {
                 {project.slug === 'warifu' && <span>Warifu</span>}
                 {project.slug === 'etch' && <span>etch<span>.</span></span>}
               </div>
-              <h3>{project.title} <span aria-hidden="true">→</span></h3>
+              <h3>{project.title}</h3>
             </a>
             <ProjectLink project={project} />
           </article>
         ))}
       </div>
+      <p className="work-invite">
+        More work is on the way. <a href="/start-a-project" data-taxi-ignore="">What could we build with you?</a>
+      </p>
     </section>
   );
 }
