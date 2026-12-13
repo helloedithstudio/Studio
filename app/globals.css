@@ -574,7 +574,7 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
   .studio-clock svg { width:52%; align-self:flex-end; }
 }
 @media (scripting:none) {
-  .type-study,.copy-brief,.brief-count,.sales-slider,.sales-copy button { display:none; }
+  .type-study,.copy-brief,.brief-count { display:none; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .type-sample { transition:letter-spacing .22s ease-out; }
@@ -745,62 +745,47 @@ body:not(.light-mode) .comparison p:first-of-type { color:#bbb; }
   .case-actions a:first-child:hover span { transform:translateX(4px); }
 }
 
-/* Work: the three cards share the same editable monthly scenario. */
+
 #app .sales-study {
-  width:min(88%,1560px); margin:auto; display:grid; align-items:center;
-  grid-template-columns:1fr 1fr; gap:7vw; font:450 clamp(17px,1.4vw,24px)/1.4 Archivo,sans-serif;
+  width:min(88%,1560px); margin:auto; font:450 clamp(17px,1.5vw,24px)/1.4 Archivo,sans-serif;
 }
-.sales-copy small { font-size:15px; }
-.sales-copy small::before { content:''; display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:10px; background:#ff4200; }
-.sales-copy h1 { font:550 clamp(48px,6.35vw,112px)/.97 Archivo,sans-serif; letter-spacing:-.065em; margin:.3em 0; }
-.sales-copy p { max-width:40ch; }
-.sales-slider { display:block; margin-top:clamp(24px,3vw,52px); }
-.sales-slider span { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-.sales-slider strong { font-size:1.4em; letter-spacing:-.04em; }
-.sales-slider input { display:block; cursor:ew-resize !important; width:100%; height:40px; accent-color:#ff490d; margin:0; }
-.sales-assumptions { font-size:clamp(14px,1.06vw,18px); line-height:1.4; }
-.sales-copy button { font:500 16px/1.3 Archivo,sans-serif; padding:12px 0; color:inherit; background:none; border:0; text-decoration:underline; text-underline-offset:4px; }
-.sales-study :focus-visible { outline:2px solid #ff490d; outline-offset:3px; }
-#sales-inputs form { display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:15px; font-size:15px; }
-#sales-inputs label { display:flex; flex-direction:column; justify-content:space-between; gap:6px; }
-#sales-inputs input { width:100%; min-width:0; padding:10px 6px; border:1px solid #8889; font:inherit; color:inherit; background:transparent; cursor:text !important; }
-#sales-inputs button { grid-column:1/-1; justify-self:start; }
-.sales-figures { min-width:0; container-type:inline-size; }
-.sales-cards { display:grid; grid-template-columns: .8fr 1.2fr; gap:9px; color:#18171b; font-size:clamp(14px,3.3cqw,24px); line-height:1.15; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-.sales-cards > div { position:relative; border-radius:clamp(12px,3cqw,24px); overflow:hidden; padding:5cqw; min-width:0; }
-.order-card span { overflow-wrap:anywhere; max-width:100%; }
-.sales-cards strong { display:block; font-weight:550; letter-spacing:-.055em; overflow-wrap:anywhere; }
-.order-card { display:grid; align-content:center; justify-items:center; isolation:isolate; background:#eff6ef; text-align:center; }
-.order-card svg { position:absolute; inset:0; width:100%; height:100%; z-index:-1; transform:translateY(12%); }
-.order-card strong { font-size:clamp(26px,9cqw,78px); margin:1.6cqw 0; }
-.order-card span:last-child { color:#2e5627; }
-.completion-card { display:flex; flex-direction:column; justify-content:space-between; gap:4cqw; background:radial-gradient(at 5% 100%,#ffe4b7,transparent 85%),#f5f4f3; }
-.completion-dial { position:relative; width:90%; margin:auto auto 0; }
-.completion-dial svg { display:block; width:100%; }
-.completion-dial strong { position:absolute; inset:auto 0 0; text-align:center; font-size:7.2cqw; }
-.revenue-card { grid-column:1/-1; background:radial-gradient(at 96% 0,#ede7ff,transparent 76%),#f5f4f3; }
-.revenue-card strong { font-size:8cqw; margin:.7cqw 0; color:#51239b; }
-.revenue-card strong[data-long=true] { font-size:6cqw; }
-.revenue-card svg { display:block; width:100%; height:21cqw; }
-.sales-axis { display:flex; justify-content:space-between; font-size:clamp(13px,2.7cqw,20px); line-height:1.35; overflow-wrap:anywhere; gap:12px; }
+.sales-intro { display:flex; align-items:end; justify-content:space-between; gap:24px; }
+.sales-intro h1 { font:550 clamp(46px,6.9vw,128px)/.94 Archivo,sans-serif; letter-spacing:-.065em; }
+.sales-intro p { max-width:34ch; width:40%; letter-spacing:-.02em; }
+.sales-chart {
+  --ink:#7740e4;
+  position:relative; padding:0 1%; margin:clamp(52px,5vw,86px) 0 0;
+  font-size:clamp(14px,1.15vw,19px); letter-spacing:-.015em;
+}
+body:not(.light-mode) .sales-chart { --ink:#b597ff; }
+.sales-chart figcaption { position:absolute; top:0; left:1%; }
+.sales-chart strong { display:block; font:550 clamp(40px,4.4vw,74px)/1.12 Archivo,sans-serif; letter-spacing:-.06em; color:var(--ink); }
+.sales-plot {
+  position:relative; height:clamp(240px,20vw,350px); color:var(--ink);
+  background:repeating-linear-gradient(to right,transparent 0 calc(10% - 1px),#9482ae20 calc(10% - 1px) 10%);
+
+}
+.sales-plot svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.sales-plot i { position:absolute; height:19.13%; bottom:0; border-left:1px dashed; }
+.sales-plot i:last-child { right:0; height:97.83%; }
+.sales-plot i::before { content:''; position:absolute; top:0; left:-.5px; transform:translate(-50%,-50%); background:white; width:12px; height:12px; border:3px solid; border-radius:50%; }
+.sales-axis { display:flex; justify-content:space-between; padding-top:10px; }
 .sales-axis span:last-child { text-align:right; }
-@media (prefers-reduced-motion:no-preference) {
-  .sales-cards > div { animation:lift-copy .6s cubic-bezier(.18,.8,.2,1) backwards; }
-  .sales-cards > div:nth-child(2) { animation-delay:.08s; }
-  .sales-cards > div:last-child { animation-delay:.16s; }
-  .completion-dial path:last-child { transition:stroke-dashoffset .4s ease-out; }
-  .order-card svg { transition:transform .4s ease-out; }
+.sales-axis b { display:block; font-size:1.35em; letter-spacing:-.04em; }
+@media (max-width:760px) {
+  .sales-intro { display:block; }
+  .sales-intro h1 { font-size:clamp(46px,12vw,78px); }
+  .sales-intro p { width:auto; margin-top:20px; }
+  .sales-chart figcaption { position:static; margin-bottom:16px; }
+  .sales-plot { height:clamp(140px,38vw,210px); }
 }
-@media (max-width:850px) {
-  #app .sales-study { max-width:610px; grid-template-columns:minmax(0,1fr); gap:14px; }
-  .sales-copy h1 { font-size:clamp(46px,11vw,74px); }
-  .sales-slider { margin-top:20px; }
-  .sales-copy p:first-of-type { font-size:16px; }
-  .sales-copy button { padding-block:8px; }
-  .sales-axis span { max-width:49%; }
-  .sales-cards > div { padding:4cqw; }
-  .sales-axis { padding-inline:2px; }
-  #sales-inputs form { grid-template-columns:1fr; }
-  #sales-inputs label { flex-direction:row; align-items:center; }
-  #sales-inputs input { width:45%; }
+@media (prefers-reduced-motion:no-preference) {
+  .sales-stroke,.sales-tracer { animation:draw-sales 2.3s .18s cubic-bezier(.45,.02,.19,1) both; }
+  .sales-stroke { stroke-dasharray:1; }
+  .sales-plot svg path:first-of-type { animation:shade-sales 2.3s .18s cubic-bezier(.45,.02,.19,1) both; }
+  .sales-plot i:last-child { animation:mark-sales .4s 2.15s both; }
+  .sales-axis span:last-child { animation:lift-copy .6s 1.85s both; }
+  @keyframes draw-sales { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes shade-sales { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+  @keyframes mark-sales { from { opacity:0; } to { opacity:1; } }
 }
