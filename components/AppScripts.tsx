@@ -22,7 +22,7 @@ export default function AppScripts() {
         entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
       }
     }, { threshold: 0.12 });
-    document.querySelectorAll('.catalysts__pass, .relay-hands, .relay-track, .motion-frame, .home-stories section, .case-row, .reading-notes, .contact-info .item, .legal__item')
+    document.querySelectorAll('.catalysts__pass, .relay-hands, .relay-track, .motion-frame, .home-stories section, .reading-notes, .contact-info .item, .legal__item')
       .forEach(element => observer.observe(element));
     // Let the mark finish assembling even if scrolling stops mid-gesture.
     const mark = document.querySelector('.home .signature-parts');
@@ -57,8 +57,33 @@ export default function AppScripts() {
         row.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     };
-    services.addEventListener('toggle', reveal, true);
-    return () => services.removeEventListener('toggle', reveal, true);
+    // Ignore touch and wait for intent when the pointer crosses several headings.
+    const hover = matchMedia('(hover: hover) and (pointer: fine)');
+    const events = new AbortController();
+    const { signal } = events;
+    let timer: number | undefined;
+    const cancel = () => window.clearTimeout(timer);
+    services.querySelectorAll<HTMLDetailsElement>('.service-row details').forEach(row => {
+      const summary = row.querySelector('summary');
+      if (!summary) return;
+      summary.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse' || !hover.matches || row.open) return;
+        cancel();
+        timer = window.setTimeout(() => {
+          if (summary.matches(':hover') && !services.querySelector('details a:focus-visible')) {
+            row.open = true;
+          }
+        }, 130);
+      }, { signal });
+      summary.addEventListener('pointerleave', cancel, { signal });
+      summary.addEventListener('pointerdown', cancel, { signal });
+      summary.addEventListener('keydown', cancel, { signal });
+    });
+    services.addEventListener('toggle', reveal, { capture: true, signal });
+    return () => {
+      cancel();
+      events.abort();
+    };
   }, []);
 
   useEffect(() => {
