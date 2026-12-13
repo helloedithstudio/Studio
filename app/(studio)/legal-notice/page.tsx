@@ -48,6 +48,8 @@ const sections: { title: string; body: React.ReactNode[] }[] = [
   {
     title: 'Cookies and tracking',
     body: [
+      'We use the country supplied by our host or an estimate from your browser settings to suggest a currency. We never request precise location. Our server retrieves exchange rates without sending your details to the rate provider.',
+      'A first-party cookie remembers your consent decision for 180 days. With your permission, a second cookie remembers your selected currency for up to 180 days. Declining removes the currency cookie. You can change your choice in Cookie settings in the footer.',
       'We do not add advertising or analytics trackers to this site. Our hosting provider may keep standard server logs, such as IP addresses and page requests, to run and secure the service.',
     ],
   },
@@ -77,7 +79,7 @@ export default function LegalNotice() {
           <div className="legal__list">
             {sections.map((s, i) => (
               <div className="legal__item" id={'section-' + (i + 1)} key={s.title}>
-                <h2 className="legal__heading">
+                <h2 className="legal__heading" id={s.title === 'Cookies and tracking' ? 'cookies' : undefined}>
                   <a href={'#section-' + (i + 1)} data-taxi-ignore="" aria-label={String(i + 1).padStart(2, '0') + ' · Link to ' + s.title}><span>{String(i + 1).padStart(2, '0')}</span></a> {s.title}
                 </h2>
                 <div className="legal__body">
@@ -88,7 +90,7 @@ export default function LegalNotice() {
               </div>
             ))}
           </div>
-          <p className="legal__date">Last updated 12 December 2026</p>
+          <p className="legal__date">Last updated 13 December 2026</p>
         </div>
       </section>
     </PageShell>

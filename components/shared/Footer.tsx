@@ -1,3 +1,4 @@
+import { RegionalFooter } from './Preferences';
 import FooterLinks from '@/components/shared/FooterLinks';
 
 export default function Footer() {
@@ -22,6 +23,7 @@ export default function Footer() {
             </p>
           </div>
           <FooterLinks />
+          <RegionalFooter />
           <div className="columns columns--bottom">
             <div className="item" />
             <div className="item">

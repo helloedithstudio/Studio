@@ -1,3 +1,4 @@
+import { PreferenceProvider } from '@/components/shared/Preferences';
 import AppScripts from '@/components/AppScripts';
 import Cursor from '@/components/shared/Cursor';
 import Footer from '@/components/shared/Footer';
@@ -9,7 +10,7 @@ import PopupForm from '@/components/shared/PopupForm';
 // chrome (header, cta, popup, cursor) as siblings. `slug` is what the theme uses to pick the active menu item.
 export default function PageShell({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <>
+    <PreferenceProvider>
       <a href="#main-content" className="skip-link" data-taxi-ignore="">
         Skip to content
       </a>
@@ -28,6 +29,6 @@ export default function PageShell({ slug, children }: { slug: string; children: 
       <PopupForm />
       <Cursor />
       <AppScripts />
-    </>
+    </PreferenceProvider>
   );
 }
