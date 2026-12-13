@@ -6,7 +6,7 @@ export default function JsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['Organization', 'ProfessionalService'],
+        '@type': 'Organization',
         '@id': `${site.url}/#organization`,
         name: site.name,
         alternateName: 'edith.',
@@ -16,7 +16,7 @@ export default function JsonLd() {
         email: site.email,
         image: `${site.url}${site.ogImage}`,
         areaServed: 'Worldwide',
-        availableLanguage: 'English',
+        contactPoint: { '@type': 'ContactPoint', contactType: 'Project enquiries', email: site.email, availableLanguage: 'English' },
         sameAs: [site.instagram],
       },
       {

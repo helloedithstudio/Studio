@@ -3,7 +3,7 @@ import PageShell from '@/components/PageShell';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'Capabilities - Edith Studio',
+  title: 'Web Design Services & Project Pricing | Edith Studio',
   description: 'Explore Edith Studio’s design and development services, then compare project packages, starting prices and timelines.',
   path: '/capabilities',
 });

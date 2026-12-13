@@ -17,7 +17,7 @@ export default function Footer() {
               <br />
               working on?
               <br />
-              <a className="link --text" href="/contact/" data-taxi-ignore="">
+              <a className="link --text" href="/contact" data-taxi-ignore="">
                 Tell us about it.
               </a>
             </p>
@@ -35,7 +35,7 @@ export default function Footer() {
                 <div className="wysiwyg --xxsmall --text-left --na" data-increment="0.8">
                   <p>
                     Edith Studio ©2026 edith. –
-                    <a className="link --text" href="/legal-notice/" data-taxi-ignore="">
+                    <a className="link --text" href="/legal-notice" data-taxi-ignore="">
                       Legal Notice
                     </a>
                   </p>

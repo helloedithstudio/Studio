@@ -18,8 +18,8 @@ async function findProject({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const project = await findProject(props);
   return pageMetadata({
-    title: project.title + ' — ' + project.caption + ' | Edith Studio',
-    description: project.description,
+    title: project.title + ' — ' + project.type.split(' · ').pop() + ' design | Edith Studio',
+    description: project.caption + ' Explore the design and technical decisions behind ' + project.title + '.',
     path: '/work/' + project.slug,
     preview: {
       url: project.image,

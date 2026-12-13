@@ -4,7 +4,7 @@ import ProjectBrief from './ProjectBrief';
 
 export const metadata = pageMetadata({
   title: 'Start a project - Edith Studio',
-  description: 'Draft a short note for Kevin or choose a time to talk.',
+  description: 'Tell Edith Studio what you’re building and when you need it. Draft a project brief or schedule a call to discuss scope, timing and cost.',
   path: '/start-a-project',
 });
 

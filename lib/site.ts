@@ -4,7 +4,7 @@ const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const site = {
   name: 'Edith Studio',
-  title: 'Edith Studio — Creative minds and AI, designing for the web',
+  title: 'Edith Studio — Web Design, Development & Interactive Demos',
   url: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || (vercel ? `https://${vercel}` : 'https://studio-omega-brown.vercel.app')).replace(/\/+$/, ''),
   tagline: 'Where creative minds and AI build together',
   description:

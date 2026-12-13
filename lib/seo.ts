@@ -10,6 +10,7 @@ export function pageMetadata({ title, description, path, preview }: { title: str
     title,
     description,
     applicationName: site.name,
+    icons: { icon: { url: '/assets/2025/05/01hero_frame.svg', type: 'image/svg+xml', sizes: 'any' } },
     authors: [{ name: site.name }],
     alternates: { canonical: url, languages: { en: url, 'x-default': url } },
     robots: { index: process.env.VERCEL_ENV !== 'preview', follow: true, googleBot: { index: process.env.VERCEL_ENV !== 'preview', follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },

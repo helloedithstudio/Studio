@@ -9,7 +9,7 @@ import SubheroStudio from '@/components/studio/SubheroStudio';
 import Team from '@/components/studio/Team';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Studio - Edith Studio',
+  title: 'About Edith Studio — Our creative community',
   description: 'Meet Edith Studio, the creative arm of a decentralised developer community run by maintainers and AI agents.',
   path: '/studio',
 });

@@ -22,7 +22,7 @@ export default function Contact() {
               </p>
             </div>
           </div>
-          <a href="/contact/" className="link --xlarge" data-taxi-ignore="">
+          <a href="/contact" className="link --xlarge" data-taxi-ignore="">
             <div className="text">
               let’s talk
             </div>
