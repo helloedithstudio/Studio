@@ -51,9 +51,9 @@ export default function Pricing() {
     { style: 'currency', currency: display, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
 
   return (
-    <section className="edition pricing">
+    <section id="pricing" className="edition pricing" aria-labelledby="packages-title">
       <small>Pricing</small>
-      <h1>What are you building?</h1>
+      <h2 id="packages-title">Project packages.</h2>
       <div className="price-tools">
         <p>One project, one quote. We agree on the scope and fee before work begins.</p>
         <CurrencyPicker />
@@ -62,7 +62,7 @@ export default function Pricing() {
         {packages.map((plan, index) => (
           <article className="plan" key={plan.id}>
             <small>0{index + 1} &nbsp; / &nbsp; {plan.time}</small>
-            <h2>{plan.title}</h2>
+            <h3>{plan.title}</h3>
             <p>{plan.pitch}</p>
             <div className="plan-price">From <strong>{format.format(plan.usd * (quote?.rate ?? 1))}</strong> {display}</div>
             <a href={'/start-a-project?package=' + plan.id} data-taxi-ignore="">Discuss {plan.title}</a>
@@ -76,7 +76,7 @@ export default function Pricing() {
         Quotes are in USD. Hosting, domains and paid services are separate. <a href="#compare-plans" data-taxi-ignore="">Compare features</a>
       </p>
       <section className="comparison-plans" aria-labelledby="compare-plans">
-        <h2 id="compare-plans">Compare packages.</h2>
+        <h3 id="compare-plans">Compare features.</h3>
         {groups.map(group => (
           <details open key={group.title}>
             <summary>{group.title}</summary>

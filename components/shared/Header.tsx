@@ -13,7 +13,6 @@ export default function Header({ active }: { active?: string }) {
               <ul id="menu-main-menu" className="menu__header">
                 <li className="menu-item"><a href="/work" data-taxi-ignore="">work</a></li>
                 <li className="menu-item"><a href="/capabilities" data-taxi-ignore="">capabilities</a></li>
-                <li className="menu-item"><a href="/pricing" data-taxi-ignore="">pricing</a></li>
                 <li id="menu-item-257" className={`menu-item menu-item-type-post_type menu-item-object-page menu-item-257 menu-item-studio${active === "studio" ? " active is-active" : ""}`}>
                   <a href="/studio" data-taxi-ignore="">
                     studio
@@ -45,7 +44,7 @@ export default function Header({ active }: { active?: string }) {
       <details className="mobile-nav">
         <summary>Menu</summary>
         <nav aria-label="Mobile">
-          {['Home', 'Work', 'Capabilities', 'Pricing', 'Studio', 'Start a project'].map(label => (
+          {['Home', 'Work', 'Capabilities', 'Studio', 'Start a project'].map(label => (
             <a key={label} href={label === 'Home' ? '/' : '/' + label.toLowerCase().replaceAll(' ', '-')} data-taxi-ignore="">{label}</a>
           ))}
         </nav>

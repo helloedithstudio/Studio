@@ -840,8 +840,8 @@ body:not(.light-mode) .sales-chart { --ink:#b597ff; }
 .cookie-note button:last-child { color:#111; background:white; }
 .cookie-note button:is(:hover,:focus-visible) { background:#ff612b; color:black; }
 .cookie-note :focus-visible,.region-footer :focus-visible,.pricing :focus-visible { outline:2px solid #f64b12; outline-offset:3px; }
-#app .pricing { padding-top:clamp(110px,9vw,158px); }
-.pricing h1 { margin:14px 0 20px; font-size:clamp(46px,6vw,106px); }
+#app .pricing { padding-top:clamp(36px,4vw,72px); border-top:1px solid #8886; scroll-margin-top:24px; }
+.pricing > h2 { margin:14px 0 20px; font-size:clamp(46px,6vw,106px); }
 .price-tools { justify-content:space-between; margin-bottom:32px; gap:18px; }
 .price-tools p { margin:0; max-width:60ch; }
 .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.5vw,24px); }
@@ -851,7 +851,7 @@ body:not(.light-mode) .sales-chart { --ink:#b597ff; }
 }
 .plan:nth-child(2) { background:#1b1b1b; color:white; }
 .plan small { font-size:14px; font-variant-numeric:tabular-nums; }
-.plan h2 { font-size:clamp(28px,2.65vw,48px); margin:0; line-height:1.04; letter-spacing:-.05em; }
+.plan h3 { font-weight:550; font-size:clamp(28px,2.65vw,48px); margin:0; line-height:1.04; letter-spacing:-.05em; }
 .plan p { margin:0; text-wrap:pretty; }
 .plan-price { font-size:14px; }
 .plan-price strong { display:inline-block; font-size:clamp(24px,2.4vw,46px); font-weight:550; line-height:1.15; letter-spacing:-.05em; overflow-wrap:anywhere; }
@@ -865,7 +865,7 @@ body:not(.light-mode) .sales-chart { --ink:#b597ff; }
 .price-note a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
 #compare-plans,#cookies { scroll-margin-top:30px; }
 .comparison-plans { margin-top:clamp(72px,8vw,140px); }
-.comparison-plans h2 { font-size:clamp(36px,4.5vw,76px); }
+.comparison-plans h3 { font-weight:550; letter-spacing:-.06em; margin:0 0 36px; line-height:1; font-size:clamp(36px,4.5vw,76px); }
 .comparison-plans summary { font-size:clamp(22px,2vw,34px); letter-spacing:-.035em; }
 .comparison-plans table { table-layout:fixed; width:100%; border-collapse:collapse; font-size:clamp(16px,1.2vw,20px); margin-bottom:32px; }
 .comparison-plans :is(td,th) { padding:16px 8px; vertical-align:middle; text-align:center; border-bottom:1px solid #8886; }

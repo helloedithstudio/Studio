@@ -1,9 +1,10 @@
+import Pricing from './Pricing';
 import PageShell from '@/components/PageShell';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Capabilities - Edith Studio',
-  description: 'See what Edith Studio delivers for visual identities, websites, interactive product demos and workflow automation.',
+  description: 'Explore Edith Studio’s design and development services, then compare project packages, starting prices and timelines.',
   path: '/capabilities',
 });
 
@@ -56,9 +57,11 @@ export default function Page() {
               </div>
             </div>
           ))}
+          <a className="edition-link" href="#pricing" data-taxi-ignore="">See packages</a>
           <a className="edition-link" href="/start-a-project" data-taxi-ignore="">Start a project ↗</a>
         </div>
       </section>
+      <Pricing />
     </PageShell>
   );
 }
