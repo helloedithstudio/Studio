@@ -243,7 +243,10 @@ export default function AppScripts() {
       document.querySelectorAll('video[autoplay-onscroll]').forEach(video => video.removeAttribute('autoplay-onscroll'));
     }
     history.scrollRestoration = 'manual';
-    load('/js/vendor.min.js').then(() => load('/js/app.min.js')).catch(console.error);
+    // Let the server-rendered page paint before the motion runtime initializes.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      load('/js/vendor.min.js').then(() => load('/js/app.min.js')).catch(console.error);
+    }));
   }, []);
 
   return null;

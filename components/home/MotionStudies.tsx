@@ -1,13 +1,21 @@
 'use client';
 
-import { getImageProps } from 'next/image';
+import { useEffect, useState } from 'react';
 import { preload } from 'react-dom';
-
-const { props: poster } = getImageProps({ src: '/work/type.webp', width: 320, height: 320, alt: '' });
+import poster from './type-640.avif';
 
 // These two frames retain the collage's existing position and parallax hooks.
 function SearchStudy() {
-  preload(poster.src, { as: 'image', fetchPriority: 'high' });
+  const [source, setSource] = useState(poster.src);
+  preload(poster.src, { as: 'image', type: 'image/avif', fetchPriority: 'high' });
+  useEffect(() => {
+    // SVG image errors can fire before hydration. Reuse the preloaded resource to check decoding.
+    const probe = new Image();
+    probe.onerror = () => setSource('/work/type.webp');
+    probe.src = poster.src;
+    return () => { probe.onerror = null; };
+  }, []);
+
   function track(event: React.PointerEvent<SVGSVGElement>) {
     if (event.pointerType !== 'mouse') return;
     const frame = event.currentTarget;
@@ -22,7 +30,6 @@ function SearchStudy() {
     <svg viewBox="0 0 320 320" aria-hidden="true" className="search-study" onPointerMove={track}>
       <defs>
         <clipPath id="lens-window"><circle cx="158" cy="151" r="84" /></clipPath>
-        <image id="type-poster" href={poster.src} width="320" height="320" />
         <linearGradient id="rim" x2=".8" y2="1">
           {['#12131a','#fcfcff','#555866','#12131a','#c8cde1','#fff','#16161a'].map((color,i) => (
             <stop key={i} offset={i / 6} stopColor={color} />
@@ -35,7 +42,7 @@ function SearchStudy() {
           <stop offset="1" stopColor="#131739" stopOpacity=".8" />
         </radialGradient>
       </defs>
-      <use href="#type-poster" />
+      <image id="type-poster" href={source} width="320" height="320" />
       <g className="lens">
         <circle cx="161" cy="157" r="90" fill="#0005" />
         <circle cx="158" cy="151" r="87" fill="white" stroke="url(#rim)" strokeWidth="7" />
