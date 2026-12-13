@@ -9,7 +9,7 @@ export default function Careers() {
           <a href="https://edith-plum.vercel.app/" data-taxi-ignore="">Explore Edith ↗</a>
         </div>
         <div className="catalysts__entry studio-layer">
-          <a className="catalysts__pass" href="https://edith-plum.vercel.app/join" data-taxi-ignore="">
+          <a className="catalysts__pass" href="https://edith-plum.vercel.app/waitlist" data-taxi-ignore="">
             <span className="catalysts__seal" aria-hidden="true">
               <img src="/assets/2025/04/logo_white.svg" alt="" width="773" height="238" loading="lazy" />
             </span>
