@@ -1,0 +1,103 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { CurrencyPicker, usePreferences } from '@/components/shared/Preferences';
+import { packages } from '@/lib/packages';
+
+const groups = [
+  { title: 'Design & content', rows: [
+    ['Scope', 'One page', 'Up to five pages', 'One product flow'],
+    ['Mobile and desktop layouts', true, true, true],
+    ['Copy', 'Page copy', 'Site copy', 'Interface text'],
+    ['Visual direction', 'Existing brand', 'Type and colour guide', 'UI components'],
+    ['Interactive prototype', false, false, true],
+  ] },
+  { title: 'Development', rows: [
+    ['Responsive build', true, true, true],
+    ['Search titles and descriptions', true, true, true],
+    ['Enquiry or signup form', true, true, true],
+    ['Content editor', false, true, 'Optional'],
+    ['Custom business integration', false, false, 'One tool'],
+    ['AI workflow', false, false, 'Optional'],
+  ] },
+  { title: 'Launch & handover', rows: [
+    ['Typical timeline', ...packages.map(plan => plan.time)],
+    ['Review rounds', 'One', 'Two', 'Three'],
+    ['Keyboard and browser checks', true, true, true],
+    ['Deployment and source files', true, true, true],
+    ['Handover', 'Written guide', 'Editor walkthrough', 'Technical walkthrough'],
+  ] },
+];
+
+type Rates = Record<string, { rate: number; date: string }>;
+
+export default function Pricing() {
+  const { currency } = usePreferences();
+  const [rates, setRates] = useState<Rates>();
+  const convert = currency !== 'USD';
+  useEffect(() => {
+    if (!convert || rates) return;
+    const controller = new AbortController();
+    fetch('/api/rates', { signal: controller.signal })
+      .then(response => response.json())
+      .then(setRates)
+      .catch(() => { if (!controller.signal.aborted) setRates({}); });
+    return () => controller.abort();
+  }, [convert, rates]);
+
+  const quote = convert ? rates?.[currency] : undefined;
+  const display = quote ? currency : 'USD';
+  const format = new Intl.NumberFormat(display === 'INR' ? 'en-IN' : 'en-US',
+    { style: 'currency', currency: display, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+
+  return (
+    <section className="edition pricing">
+      <small>Pricing</small>
+      <h1>What are you building?</h1>
+      <div className="price-tools">
+        <p>One project, one quote. We agree on the scope and fee before work begins.</p>
+        <CurrencyPicker />
+      </div>
+      <div className="plans">
+        {packages.map((plan, index) => (
+          <article className="plan" key={plan.id}>
+            <small>0{index + 1} &nbsp; / &nbsp; {plan.time}</small>
+            <h2>{plan.title}</h2>
+            <p>{plan.pitch}</p>
+            <div className="plan-price">From <strong>{format.format(plan.usd * (quote?.rate ?? 1))}</strong> {display}</div>
+            <a href={'/start-a-project?package=' + plan.id} data-taxi-ignore="">Discuss {plan.title}</a>
+            <ul>{plan.includes.map(item => <li key={item}>{item}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p className="price-note" role="status">
+        {quote ? 'Estimated in ' + currency + ' using Frankfurter rates from ' + quote.date + '. '
+          : convert ? rates ? 'Local rate unavailable. Showing USD. ' : 'Checking local rates… ' : ''}
+        Quotes are in USD. Hosting, domains and paid services are separate. <a href="#compare-plans" data-taxi-ignore="">Compare features</a>
+      </p>
+      <section className="comparison-plans" aria-labelledby="compare-plans">
+        <h2 id="compare-plans">Compare packages.</h2>
+        {groups.map(group => (
+          <details open key={group.title}>
+            <summary>{group.title}</summary>
+            <table aria-label={group.title}>
+              <thead><tr><th scope="col">Included</th>{packages.map(plan => <th scope="col" key={plan.id}>{plan.title}</th>)}</tr></thead>
+              <tbody>{group.rows.map(([label, ...values]) => (
+                <tr key={String(label)}>
+                  <th scope="row">{label}</th>
+                  {values.map((value, i) => <td key={packages[i].id}>
+                    {typeof value === 'boolean'
+                      ? <span role="img" aria-label={value ? 'Included' : 'Not included'}>{value ? '✓' : '—'}</span>
+                      : value}
+                  </td>)}
+                </tr>
+              ))}</tbody>
+            </table>
+          </details>
+        ))}
+      </section>
+      <p className="price-note">Optional items are quoted separately. Timelines depend on content and feedback.</p>
+      <a className="edition-link" href="/start-a-project" data-taxi-ignore="">Need a different mix? Tell us about it.</a>
+    </section>
+  );
+}

@@ -1,10 +1,16 @@
 ﻿'use client';
 
-import { useRef, useState } from 'react';
+import { packages } from '@/lib/packages';
+import { useEffect, useRef, useState } from 'react';
 import { site } from '@/lib/site';
 
 export default function ProjectBrief() {
   const [idea, setIdea] = useState('');
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get('package');
+    const plan = packages.find(item => item.id === id);
+    if (plan) setIdea('I’m interested in ' + plan.title + '. ');
+  }, []);
   const [timing, setTiming] = useState('');
   const [feedback, setFeedback] = useState('');
   const manual = useRef<HTMLTextAreaElement>(null);
