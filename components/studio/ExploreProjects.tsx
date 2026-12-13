@@ -1,10 +1,14 @@
 import { projects, type Project } from '@/lib/projects';
 
 export function ProjectLink({ project }: { project: Project }) {
+  const label = (project.url ? 'Visit live site for ' : 'Full-size preview of ') + project.title;
   return (
     <a className="project-link" href={project.url ?? project.image} target="_blank"
-      rel="noopener noreferrer" data-taxi-ignore="" aria-label={(project.url ? 'Visit live site for ' : 'Full-size preview of ') + project.title}>
-      {project.url ? 'Visit live site' : 'Full-size preview'}
+      rel="noopener noreferrer" data-taxi-ignore="" aria-label={label} title={label}>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4M14 3h7v7M21 3 9 15" />
+      </svg>
     </a>
   );
 }
@@ -18,7 +22,7 @@ export default function ExploreProjects() {
           <article className="work-card" key={project.slug}>
             <a href={'/work/' + project.slug} data-taxi-ignore="" aria-label={'View ' + project.title + ' case study'}>
               <div className="work-cover" data-cover={project.slug} aria-hidden="true">
-                <img src={project.image} alt="" width={project.width} height={project.height}
+                <img src={project.artwork ?? project.image} alt=""
                   style={{ viewTransitionName: 'cover-' + project.slug }} />
                 {project.slug === 'kaigen' && <span>Kai<br />gen.</span>}
                 {project.slug === 'warifu' && <span>Warifu</span>}

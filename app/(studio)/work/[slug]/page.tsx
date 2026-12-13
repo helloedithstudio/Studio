@@ -65,8 +65,14 @@ export default async function ProjectPage(props: Props) {
             <h2 id="design-title">{project.design}</h2>
             <p>{project.rationale}</p>
           </div>
-          <div className="project-detail" role="img" aria-label={project.detail}
-            style={{ background: 'url(' + project.image + ') ' + project.crop }} />
+          {project.artwork ? (
+            <div className="project-art">
+              <img src={project.artwork} alt={project.detail} loading="lazy" />
+            </div>
+          ) : project.crop && (
+            <div className="project-detail" role="img" aria-label={project.detail}
+              style={{ background: 'url(' + project.image + ') ' + project.crop }} />
+          )}
         </section>
         <section id="build" className="reading-notes" aria-labelledby="build-title">
           <div>

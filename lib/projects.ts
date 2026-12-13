@@ -18,7 +18,8 @@ export type Project = {
   description: string;
   design: string;
   detail: string;
-  crop: string;
+  crop?: string;
+  artwork?: string;
   technical: string;
   implementation: string;
   tags: string[];
@@ -43,7 +44,7 @@ export const projects: Project[] = [
     design: 'Protection in ink',
     rationale: 'The warrior fills the right side of the page. The empty space opposite gives the headline room to land. A splash of red draws the eye back to the figure, while the testnet notice stays above the invitation to connect a wallet.',
     detail: 'The ink warrior and red brushstroke on Kaigen’s opening screen',
-    crop: '100% 18% / 314% auto no-repeat',
+    artwork: '/work/kaigen-ink.png',
     technical: 'What triggers the lock?',
     implementation: 'On NEAR’s test network, a signature from a designated test key signals that the old signing method has failed. Once the network records that signal, anyone can trigger the switch on an enrolled vault. The vault removes its old keys and keeps a separate backup key in control. The demo uses a drill signal.',
     tags: ['NEAR testnet', 'Rust contracts', 'Wallet connection'],
