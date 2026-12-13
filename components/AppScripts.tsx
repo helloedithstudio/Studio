@@ -102,7 +102,7 @@ export default function AppScripts() {
     }
     // Let the browser handle these fragments before the legacy page router sees them.
     document.addEventListener('click', event => {
-      if (event.target instanceof Element && event.target.closest('.legal__heading a, .skip-link')) {
+      if (event.target instanceof Element && event.target.closest('.legal__heading a, .skip-link, .project-tools a[href^="#"]')) {
         event.stopPropagation();
       }
     }, { capture: true, signal: controller.signal });

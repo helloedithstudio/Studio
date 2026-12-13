@@ -4,7 +4,7 @@ export function ProjectLink({ project }: { project: Project }) {
   return (
     <a className="project-link" href={project.url ?? project.image} target="_blank"
       rel="noopener noreferrer" data-taxi-ignore="" aria-label={(project.url ? 'Visit live site for ' : 'Full-size preview of ') + project.title}>
-      {project.url ? 'Visit live site' : 'Full-size preview'} <span aria-hidden="true">↗</span>
+      {project.url ? 'Visit live site' : 'Full-size preview'}
     </a>
   );
 }

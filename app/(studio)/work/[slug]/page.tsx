@@ -37,30 +37,51 @@ export default async function ProjectPage(props: Props) {
   return (
     <PageShell slug="work">
       <article className="edition project-reading">
-        <a href="/work" data-taxi-ignore="">← All work</a>
-        <div className="project-head">
-          <div><small>{project.type}</small><h1>{title}</h1></div>
-          <div><p>{project.description}</p><ProjectLink project={project} /></div>
-        </div>
+        <header className="project-head">
+          <small>{project.type}</small>
+          <h1>{title}</h1>
+          <a className="maker-credit" href={'https://github.com/' + maker.github}
+            target="_blank" rel="noopener noreferrer" data-taxi-ignore="">
+            <img src={maker.avatar} alt="" width="32" height="32" />
+            <strong>{maker.name}</strong>
+            <span>for {maker.affiliation}</span>
+          </a>
+        </header>
+        <nav className="project-tools" aria-label="Project sections">
+          <a href="/work" data-taxi-ignore="">All work</a>
+          <a href="#design" data-taxi-ignore="">Design</a>
+          <a href="#build" data-taxi-ignore="">Technical</a>
+          <ProjectLink project={project} />
+        </nav>
         <a className="project-screen" href={project.url ?? project.image} target="_blank" rel="noopener noreferrer"
           data-taxi-ignore="" aria-label={project.url ? 'Open ' + title + ' website' : 'Enlarge ' + title + ' preview'}>
           <img style={{ viewTransitionName: 'cover-' + project.slug }} src={project.image}
             width={project.width} height={project.height} alt={title + ' landing page'} />
         </a>
-        <div className="reading-notes">
+        <p className="project-intro">{project.description}</p>
+        <section id="design" className="reading-notes" aria-labelledby="design-title">
           <div>
-            <h2>{project.decision}</h2>
+            <small>Design</small>
+            <h2 id="design-title">{project.design}</h2>
             <p>{project.rationale}</p>
           </div>
-          <aside>
-            <strong>{maker.name}</strong>
-            <p>{maker.bio}</p>
-            <a href="/contact" data-taxi-ignore="">Ask about {title} ↗</a>
-          </aside>
-        </div>
+          <div className="project-detail" role="img" aria-label={project.detail}
+            style={{ background: 'url(' + project.image + ') ' + project.crop }} />
+        </section>
+        <section id="build" className="reading-notes" aria-labelledby="build-title">
+          <div>
+            <small>Technical overview</small>
+            <h2 id="build-title">{project.technical}</h2>
+            <ul>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+          </div>
+          <p>{project.implementation}</p>
+        </section>
         <nav className="project-nav" aria-label="Project navigation">
-          <a data-taxi-ignore="" href="/work">← All work</a>
-          {projects.length > 1 && <a data-taxi-ignore="" href={'/work/' + next.slug}>Next · {next.title} →</a>}
+          <a href="/work" data-taxi-ignore="">All work</a>
+          <a href={'mailto:' + maker.email + '?subject=' + encodeURIComponent('About ' + title)} data-taxi-ignore="">
+            Ask about {title}
+          </a>
+          {projects.length > 1 && <a data-taxi-ignore="" href={'/work/' + next.slug}>Next · {next.title}</a>}
         </nav>
       </article>
     </PageShell>
