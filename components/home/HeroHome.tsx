@@ -37,6 +37,7 @@ export default function HeroHome() {
             <div className="right">
               <div className="video --delta">
                 <video preload="metadata" autoplay-onscroll="" loop playsInline muted aria-hidden="true">
+                  <source src="/media/hero-art-small.mp4" media="(max-width: 1000px) and (prefers-reduced-motion: no-preference)" type="video/mp4" />
                   <source src="/media/hero-art.mp4" media="(prefers-reduced-motion: no-preference)" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
@@ -62,15 +63,15 @@ export default function HeroHome() {
                 </p>
               </div>
               <div className="image --delta">
-                <img width="720" height="840" src="/assets/2025/05/04_home.jpg" data-src="/assets/2025/05/04_home.jpg" alt="" />
+                <img loading="lazy" width="720" height="840" src="/assets/2025/05/04_home.jpg" data-src="/assets/2025/05/04_home.jpg" alt="" />
               </div>
             </div>
             <div className="right --parallax" data-parallax="-205">
               <div className="image --delta --change-light">
-                <img width="200" height="159" src="/assets/2025/06/edith_web_element_03_2.gif" data-src="/assets/2025/06/edith_web_element_03_2.gif" alt="" />
+                <img loading="lazy" width="200" height="159" src="/assets/2025/06/edith_web_element_03_2.gif" data-src="/assets/2025/06/edith_web_element_03_2.gif" alt="" />
               </div>
               <div className="image --delta --change-dark">
-                <img width="200" height="159" src="/assets/2025/06/edith_web_element_invert_03.gif" data-src="/assets/2025/06/edith_web_element_invert_03.gif" alt="" />
+                <img loading="lazy" width="200" height="159" src="/assets/2025/06/edith_web_element_invert_03.gif" data-src="/assets/2025/06/edith_web_element_invert_03.gif" alt="" />
               </div>
             </div>
           </div>

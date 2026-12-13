@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { kevin } from '@/lib/projects';
 import { dollars, exampleOrderValue } from '@/lib/sales';
@@ -204,7 +205,7 @@ export default function HomeStories() {
       <Comparison />
       <MonthlyEdition />
       <section className="byline" aria-labelledby="byline-title">
-        <img src="/work/handoff.webp" alt="Two hands passing a folded paper cursor" width="1536" height="1024" loading="lazy" />
+        <Image sizes="(max-width: 700px) 76vw, (max-width: 1800px) 41vw, 740px" src="/work/handoff.webp" alt="Two hands passing a folded paper cursor" width="1536" height="1024" loading="lazy" />
         <div>
           <h2 id="byline-title">You’ll know who’s building it.</h2>
           <p>Before the first sketch, we’ll introduce you to the people on your project. You’ll know who’s drawing the screens, who’s writing the code and who to call when something changes.</p>

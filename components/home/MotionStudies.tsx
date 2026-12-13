@@ -1,7 +1,13 @@
 'use client';
 
+import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
+
+const { props: poster } = getImageProps({ src: '/work/type.webp', width: 320, height: 320, alt: '' });
+
 // These two frames retain the collage's existing position and parallax hooks.
 function SearchStudy() {
+  preload(poster.src, { as: 'image', fetchPriority: 'high' });
   function track(event: React.PointerEvent<SVGSVGElement>) {
     if (event.pointerType !== 'mouse') return;
     const frame = event.currentTarget;
@@ -16,7 +22,7 @@ function SearchStudy() {
     <svg viewBox="0 0 320 320" aria-hidden="true" className="search-study" onPointerMove={track}>
       <defs>
         <clipPath id="lens-window"><circle cx="158" cy="151" r="84" /></clipPath>
-        <image id="type-poster" href="/work/type.webp" width="320" height="320" />
+        <image id="type-poster" href={poster.src} width="320" height="320" />
         <linearGradient id="rim" x2=".8" y2="1">
           {['#12131a','#fcfcff','#555866','#12131a','#c8cde1','#fff','#16161a'].map((color,i) => (
             <stop key={i} offset={i / 6} stopColor={color} />
