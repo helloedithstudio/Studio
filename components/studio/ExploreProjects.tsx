@@ -12,7 +12,7 @@ export function ProjectLink({ project }: { project: Project }) {
 export default function ExploreProjects() {
   return (
     <section className="edition work-page" aria-labelledby="stories-title">
-      <h1 id="stories-title">Selected work.</h1>
+      <h2 id="stories-title">Selected work.</h2>
       {projects.map((project, index) => (
         <article className="case-row" key={project.slug}>
           <a className="case-preview" href={'/work/' + project.slug} data-taxi-ignore=""

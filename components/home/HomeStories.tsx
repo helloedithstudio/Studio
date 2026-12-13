@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { kevin } from '@/lib/projects';
+import { dollars, exampleOrderValue } from '@/lib/sales';
 import { site } from '@/lib/site';
 
 const examples = [
@@ -9,7 +10,6 @@ const examples = [
   { id: 'sales', label: 'Sales' },
   { id: 'product', label: 'Product design' },
 ];
-const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 
 function Comparison() {
   const [choice, setChoice] = useState(0);
@@ -47,7 +47,7 @@ function Comparison() {
         {examples.map(({ id }) => <span className="example-anchor" id={id} key={id} />)}
         <small>Under the hood</small>
         <h2 id="proof-title" tabIndex={-1}>What changes<br />for your customer?</h2>
-        <noscript>Sales illustration · At ₹2,000 per order, three additional orders would add ₹6,000 in gross sales. These are hypothetical figures.</noscript>
+        <noscript>Sales illustration · At {dollars.format(exampleOrderValue)} per order, three additional orders would add {dollars.format(3 * exampleOrderValue)} in gross sales (USD). These are hypothetical figures.</noscript>
         <div className="proof-switch" role="group" aria-label="Compare examples">
           {examples.map(({ label }, index) => (
             <button key={label} type="button" aria-pressed={choice === index}
@@ -69,14 +69,14 @@ function Comparison() {
           </>
         ) : choice === 1 ? (
           <>
-            <small>Illustration only · Monthly gross sales</small>
-            <p>20 orders at ₹2,000 each.</p>
+            <small>Illustration only · Monthly gross sales (USD)</small>
+            <p>20 orders at {dollars.format(exampleOrderValue)} each.</p>
             <span>What if a clearer checkout helped a few more people finish their order?</span>
             <label>Extra orders · {orders}
               <input type="range" value={orders} min="0" max="10" onChange={event => setOrders(event.target.valueAsNumber)} />
             </label>
             <div className="sales-line" aria-hidden="true"><span style={{ width: (20 + orders) / 30 * 100 + '%' }} /></div>
-            <output>₹40,000 → {money.format((20 + orders) * 2000)}</output>
+            <output>{dollars.format(20 * exampleOrderValue)} → {dollars.format((20 + orders) * exampleOrderValue)}</output>
             <span>Hypothetical figures. Actual changes need checkout data.</span>
           </>
         ) : (
