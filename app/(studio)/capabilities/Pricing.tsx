@@ -55,18 +55,26 @@ export default function Pricing() {
       <small>Pricing</small>
       <h2 id="packages-title">Project packages.</h2>
       <div className="price-tools">
-        <p>One project, one quote. We agree on the scope and fee before work begins.</p>
+        <p>We’ll agree on the scope and price before work begins.</p>
         <CurrencyPicker />
       </div>
       <div className="plans">
         {packages.map((plan, index) => (
           <article className="plan" key={plan.id}>
-            <small>0{index + 1} &nbsp; / &nbsp; {plan.time}</small>
+            <div className="plan-header">
+              <img src={'/studio/' + plan.print + '.webp'} alt="" width="96" height="96" loading="lazy" />
+              <span>0{index + 1} <span aria-hidden="true">/</span> {plan.time}</span>
+            </div>
             <h3>{plan.title}</h3>
             <p>{plan.pitch}</p>
-            <div className="plan-price">From <strong>{format.format(plan.usd * (quote?.rate ?? 1))}</strong> {display}</div>
-            <a href={'/start-a-project?package=' + plan.id} data-taxi-ignore="">Discuss {plan.title}</a>
+            <div className="plan-price">
+              <small>From · {display}</small>
+              <strong>{format.format(plan.usd * (quote?.rate ?? 1))}</strong>
+            </div>
             <ul>{plan.includes.map(item => <li key={item}>{item}</li>)}</ul>
+            <a href={'/start-a-project?package=' + plan.id} data-taxi-ignore="">
+              {plan.action} <span aria-hidden="true">↗</span>
+            </a>
           </article>
         ))}
       </div>

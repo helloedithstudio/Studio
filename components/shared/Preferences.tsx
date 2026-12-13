@@ -7,6 +7,7 @@ const euro = 'AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC 
 const names = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
 
 function localCurrency(country: string) {
+  if (country === 'IN') return 'USD';
   if (euro.includes(country)) return 'EUR';
   if ('BJ BF CI GW ML NE SN TG'.split(' ').includes(country)) return 'XOF';
   if ('CM CF TD CG GQ GA'.split(' ').includes(country)) return 'XAF';

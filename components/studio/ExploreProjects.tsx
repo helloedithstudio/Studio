@@ -20,7 +20,7 @@ export default function ExploreProjects() {
       <div className="work-grid">
         {projects.map(project => (
           <article className="work-card" key={project.slug}>
-            <a href={'/work/' + project.slug} data-taxi-ignore="" aria-label={'View ' + project.title + ' case study'}>
+            <a href={'/work/' + project.slug} data-taxi-ignore="">
               <div className="work-cover" data-cover={project.slug} aria-hidden="true">
                 <img src={project.artwork ?? project.image} alt=""
                   style={{ viewTransitionName: 'cover-' + project.slug }} />
